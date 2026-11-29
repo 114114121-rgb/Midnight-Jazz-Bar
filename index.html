@@ -1,0 +1,3154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Midnight Jazz Lounge</title>
+
+  <!-- Google Fonts: Playfair Display (Vintage Signage), Plus Jakarta Sans (UI), JetBrains Mono (Tickets & Receipts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#0b0e17',
+              900: '#131826',
+              850: '#181f30',
+              800: '#1f283d',
+            },
+            walnut: {
+              950: '#140c09',
+              900: '#1a110d',
+              800: '#231712',
+              700: '#332119',
+              600: '#472e23',
+            },
+            brass: {
+              300: '#fcd34d',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base Deep Midnight Palette */
+    body {
+      background-color: #0b0e17;
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Glowing Warm-Amber & Indigo Neon Sign */
+    .neon-sign-box {
+      box-shadow:
+        0 0 14px rgba(245, 158, 11, 0.35),
+        0 0 28px rgba(99, 102, 241, 0.28),
+        inset 0 0 12px rgba(245, 158, 11, 0.22);
+      animation: neonSignHum 5s ease-in-out infinite;
+    }
+
+    .neon-sign-text {
+      text-shadow:
+        0 0 6px rgba(251, 191, 36, 0.9),
+        0 0 18px rgba(245, 158, 11, 0.65),
+        0 0 32px rgba(217, 119, 6, 0.45);
+    }
+
+    @keyframes neonSignHum {
+      0%, 100% { opacity: 1; }
+      47% { opacity: 0.98; }
+      49% { opacity: 0.86; }
+      51% { opacity: 1; }
+      84% { opacity: 0.93; }
+      86% { opacity: 1; }
+    }
+
+    /* Dark Wood Paneling & Mahogany Textures */
+    .wood-wall-bg {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.015) 0px,
+          rgba(255, 255, 255, 0.015) 1px,
+          transparent 1px,
+          transparent 28px
+        ),
+        linear-gradient(180deg, #0b0e17 0%, #131826 42%, #1a110d 100%);
+    }
+
+    .backbar-cabinet {
+      background:
+        linear-gradient(180deg, rgba(251, 191, 36, 0.09) 0%, rgba(26, 17, 13, 0.95) 28%, #140c09 100%);
+      box-shadow:
+        inset 0 2px 14px rgba(245, 158, 11, 0.16),
+        0 12px 30px rgba(0, 0, 0, 0.65);
+    }
+
+    .shelf-glow {
+      background: linear-gradient(90deg, transparent 0%, rgba(251, 191, 36, 0.32) 20%, rgba(251, 191, 36, 0.45) 50%, rgba(251, 191, 36, 0.32) 80%, transparent 100%);
+      box-shadow: 0 3px 12px rgba(245, 158, 11, 0.35);
+    }
+
+    .mahogany-counter {
+      background:
+        linear-gradient(180deg, rgba(251, 191, 36, 0.22) 0%, rgba(251, 191, 36, 0.04) 6%, transparent 18%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.018) 0px,
+          rgba(255, 255, 255, 0.018) 2px,
+          transparent 2px,
+          transparent 18px
+        ),
+        linear-gradient(180deg, #332119 0%, #231712 45%, #1a110d 100%);
+      border-top: 2px solid rgba(251, 191, 36, 0.45);
+    }
+
+    /* Bottle Glint Animation when Poured */
+    @keyframes bottleGlint {
+      0% { transform: translateY(0) scale(1); filter: brightness(1); }
+      35% { transform: translateY(-6px) scale(1.12); filter: brightness(1.45) drop-shadow(0 0 10px rgba(251, 191, 36, 0.9)); }
+      100% { transform: translateY(0) scale(1); filter: brightness(1); }
+    }
+
+    .bottle-glint-active {
+      animation: bottleGlint 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Bartender Expressive Animations */
+    @keyframes bartenderIdleNod {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(2.5px) rotate(1.2deg); }
+    }
+
+    @keyframes bartenderPourTilt {
+      0% { transform: translateX(0) rotate(0deg); }
+      40% { transform: translateX(14px) rotate(6deg); }
+      100% { transform: translateX(0) rotate(0deg); }
+    }
+
+    @keyframes bartenderShakeMotion {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      20% { transform: translate(-6px, -6px) rotate(-5deg); }
+      40% { transform: translate(6px, -2px) rotate(5deg); }
+      60% { transform: translate(-5px, -7px) rotate(-4deg); }
+      80% { transform: translate(5px, -3px) rotate(4deg); }
+    }
+
+    @keyframes bartenderStirMotion {
+      0%, 100% { transform: translateX(4px) rotate(1deg); }
+      50% { transform: translateX(8px) rotate(3deg); }
+    }
+
+    @keyframes bartenderServeBow {
+      0% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(4px) scale(1.02); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    .bartender-idle { animation: bartenderIdleNod 1.6s ease-in-out infinite; transform-origin: bottom center; }
+    .bartender-pouring { animation: bartenderPourTilt 0.55s ease-in-out; transform-origin: bottom center; }
+    .bartender-shaking { animation: bartenderShakeMotion 0.36s ease-in-out infinite; transform-origin: bottom center; }
+    .bartender-stirring { animation: bartenderStirMotion 0.55s ease-in-out infinite; transform-origin: bottom center; }
+    .bartender-serving { animation: bartenderServeBow 0.7s ease-in-out; transform-origin: bottom center; }
+
+    /* Cocktail Glass Animations */
+    @keyframes glassShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      20% { transform: translate(-7px, -8px) rotate(-10deg); }
+      40% { transform: translate(7px, -3px) rotate(10deg); }
+      60% { transform: translate(-6px, -9px) rotate(-8deg); }
+      80% { transform: translate(6px, -4px) rotate(8deg); }
+    }
+
+    @keyframes glassStir {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-2.5deg); }
+      75% { transform: rotate(2.5deg); }
+    }
+
+    @keyframes bubbleFloat {
+      0% { transform: translateY(0) scale(0.85); opacity: 0.85; }
+      100% { transform: translateY(-44px) scale(1.15); opacity: 0; }
+    }
+
+    @keyframes patronSlideIn {
+      0% { opacity: 0; transform: translateX(-16px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    .glass-anim-shake { animation: glassShake 0.42s ease-in-out infinite; }
+    .glass-anim-stir { animation: glassStir 0.55s ease-in-out infinite; }
+    .bubble-rise { animation: bubbleFloat 1.5s ease-in infinite; }
+    .patron-enter { animation: patronSlideIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* Tactile Buttons */
+    .tactile-btn {
+      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .tactile-btn:active:not(:disabled) {
+      transform: translateY(2px) scale(0.985);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(11, 14, 23, 0.6); }
+    ::-webkit-scrollbar-thumb { background: rgba(245, 158, 11, 0.38); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(245, 158, 11, 0.7); }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- ======================================================================= -->
+  <!-- SPLIT-SCREEN WORKSPACE: LEFT (52% BAR SCENE) | RIGHT (48% CONSOLE)      -->
+  <!-- ======================================================================= -->
+  <div class="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col lg:flex-row">
+
+    <!-- ===================================================================== -->
+    <!-- LEFT PANEL (~52%): BAR CABINET, BARTENDER, PATRON & LIVE GLASS        -->
+    <!-- ===================================================================== -->
+    <section aria-label="Midnight Jazz Lounge Bar Scene"
+      class="w-full lg:w-[52%] wood-wall-bg relative flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-amber-500/25 overflow-hidden">
+
+      <!-- Rainy City Window Canvas (Upper Backdrop) -->
+      <canvas id="rain-canvas" class="absolute inset-0 w-full h-[65%] pointer-events-none opacity-60 z-0"></canvas>
+
+      <!-- Hanging Brass Pendant Lamps & Warm Light Cones -->
+      <div class="relative z-10 flex justify-around px-8 pt-0 pointer-events-none">
+        <!-- Lamp 1 -->
+        <div class="flex flex-col items-center">
+          <div class="w-0.5 h-5 bg-amber-500/50"></div>
+          <div class="w-12 h-4 rounded-t-full bg-gradient-to-b from-amber-300 to-amber-600 border-b border-amber-200 shadow-lg"></div>
+          <div class="w-36 h-28 -mt-1 bg-gradient-to-b from-amber-400/20 via-amber-500/5 to-transparent blur-md rounded-b-full"></div>
+        </div>
+        <!-- Lamp 2 -->
+        <div class="flex flex-col items-center">
+          <div class="w-0.5 h-4 bg-amber-500/50"></div>
+          <div class="w-12 h-4 rounded-t-full bg-gradient-to-b from-amber-300 to-amber-600 border-b border-amber-200 shadow-lg"></div>
+          <div class="w-36 h-28 -mt-1 bg-gradient-to-b from-amber-400/20 via-amber-500/5 to-transparent blur-md rounded-b-full"></div>
+        </div>
+        <!-- Lamp 3 -->
+        <div class="hidden sm:flex flex-col items-center">
+          <div class="w-0.5 h-5 bg-amber-500/50"></div>
+          <div class="w-12 h-4 rounded-t-full bg-gradient-to-b from-amber-300 to-amber-600 border-b border-amber-200 shadow-lg"></div>
+          <div class="w-36 h-28 -mt-1 bg-gradient-to-b from-amber-400/20 via-amber-500/5 to-transparent blur-md rounded-b-full"></div>
+        </div>
+      </div>
+
+      <!-- UPPER-MIDDLE SCENE: NEON SIGN + ILLUMINATED BAR CABINET + BARTENDER -->
+      <div class="relative z-10 px-3 sm:px-6 -mt-20 sm:-mt-22 flex-1 flex flex-col justify-end">
+
+        <!-- Neon Sign Mounted Above Backbar -->
+        <div class="flex justify-center mb-2.5">
+          <div class="neon-sign-box px-4 sm:px-6 py-1.5 rounded-2xl bg-navy-950/90 border-2 border-amber-400/75 text-center">
+            <h1 class="font-display font-extrabold tracking-[0.18em] text-sm sm:text-lg md:text-xl text-amber-300 neon-sign-text uppercase">
+              MIDNIGHT JAZZ LOUNGE
+            </h1>
+            <div class="flex items-center justify-center gap-2 text-[10px] font-mono uppercase tracking-widest text-indigo-300/90 mt-0.5">
+              <span>Est. 1928</span>
+              <span>&bull;</span>
+              <span id="lounge-band-status">Jazz Quartet Live</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Backbar Cabinet & Bartender Layer -->
+        <div class="relative mx-auto w-full max-w-2xl">
+
+          <!-- ILLUMINATED MULTI-SHELF BAR CABINET -->
+          <div class="backbar-cabinet rounded-t-2xl border-t-2 border-x-2 border-walnut-600 px-3 sm:px-5 pt-2.5 pb-12 relative">
+            
+            <!-- Top Shelf: Hanging Stemware & Vintage Decanters -->
+            <div class="flex items-center justify-between pb-1.5 px-2">
+              <!-- Hanging Coupe Glasses Left -->
+              <div class="flex items-end gap-2 opacity-75">
+                <svg class="w-5 h-6 text-amber-200/70" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <line x1="6" y1="2" x2="18" y2="2"/><line x1="12" y1="2" x2="12" y2="14"/><path d="M4 22 C4 16, 8 14, 12 14 C16 14, 20 16, 20 22 Z"/>
+                </svg>
+                <svg class="w-5 h-6 text-amber-200/70" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <line x1="6" y1="2" x2="18" y2="2"/><line x1="12" y1="2" x2="12" y2="14"/><path d="M4 22 C4 16, 8 14, 12 14 C16 14, 20 16, 20 22 Z"/>
+                </svg>
+                <svg class="hidden sm:block w-5 h-6 text-amber-200/70" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <line x1="6" y1="2" x2="18" y2="2"/><line x1="12" y1="2" x2="12" y2="14"/><path d="M4 22 C4 16, 8 14, 12 14 C16 14, 20 16, 20 22 Z"/>
+                </svg>
+              </div>
+
+              <!-- Center Backbar Mirror Plaque -->
+              <div class="px-3 py-0.5 rounded-full bg-amber-500/10 border border-amber-400/25 text-[10px] font-display italic text-amber-200/80">
+                Fine Spirits &amp; House Cordials
+              </div>
+
+              <!-- Bitters & Shaker Tin Right -->
+              <div class="flex items-end gap-2 opacity-80">
+                <div class="w-3.5 h-6 rounded-t-full bg-amber-700/80 border border-amber-400/40" title="Aromatic Bitters"></div>
+                <div class="w-4 h-7 rounded-t-md bg-slate-300/70 border border-white/40" title="Boston Shaker"></div>
+              </div>
+            </div>
+            <!-- Shelf 1 LED Strip -->
+            <div class="h-1 w-full rounded-full shelf-glow mb-3"></div>
+
+            <!-- Middle Shelf: 8 Interactive Glowing Liquor Bottles (Split Left & Right around Bartender) -->
+            <div id="backbar-bottles-row" class="grid grid-cols-8 gap-1.5 sm:gap-2.5 items-end px-1 pt-1">
+              <!-- Rendered dynamically by JS so each bottle highlights when poured! -->
+            </div>
+            <!-- Shelf 2 LED Strip -->
+            <div class="h-1.5 w-full rounded-full shelf-glow mt-1"></div>
+          </div>
+
+          <!-- EXPRESSIVE ANIMATED SVG BARTENDER STANDING BEHIND COUNTER -->
+          <div class="relative z-20 -mt-28 sm:-mt-32 flex justify-center pointer-events-none">
+            <div id="bartender-figure" class="bartender-idle w-44 sm:w-52 h-36 sm:h-40 flex items-end justify-center">
+              <!-- Dynamic SVG Bartender rendered by JS based on state (idle/pouring/shaking/stirring/serving) -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- FOREGROUND MAHOGANY BAR COUNTER: SEATED PATRON (LEFT) & LIVE COCKTAIL GLASS (RIGHT) -->
+      <div class="relative z-30 mahogany-counter px-3 sm:px-5 py-3 sm:py-4 shadow-2xl">
+        <div class="max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 items-center">
+
+          <!-- COUNTER LEFT (7 Cols): SEATED PATRON, PATIENCE METER & SPEECH BUBBLE -->
+          <div class="sm:col-span-7 bg-navy-950/85 backdrop-blur-md rounded-2xl border border-amber-500/25 p-3 sm:p-3.5 shadow-xl min-h-[152px] flex flex-col justify-center">
+            
+            <!-- Pre-Shift Welcome State -->
+            <div id="patron-welcome-box" class="text-center py-2">
+              <div class="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold mb-1">
+                🌙 Doors Open at Midnight
+              </div>
+              <p class="font-display italic text-sm sm:text-base text-slate-200 mb-3">
+                "Rain is tapping on the glass and the quartet is tuned. Ready to pour?"
+              </p>
+              <button id="btn-start-shift" type="button"
+                class="tactile-btn px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-navy-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-amber-500/25 inline-flex items-center gap-2">
+                <span>🍸</span>
+                <span id="btn-start-shift-label">Open Lounge &amp; Start Night 1</span>
+              </button>
+            </div>
+
+            <!-- Active Seated Patron Display -->
+            <div id="patron-active-box" class="hidden">
+              <div id="patron-anim-wrapper" class="flex items-start gap-3">
+                <!-- Patron Avatar & Role -->
+                <div class="flex flex-col items-center shrink-0 w-20 sm:w-22">
+                  <div id="patron-avatar-svg" class="w-16 h-16 sm:w-18 sm:h-18 rounded-2xl bg-gradient-to-b from-navy-800 to-navy-950 border border-amber-400/40 overflow-hidden shadow-md">
+                    <!-- SVG Avatar rendered by JS -->
+                  </div>
+                  <span id="patron-name-tag" class="font-bold text-[11px] text-amber-200 text-center leading-tight mt-1.5">
+                    Miles
+                  </span>
+                  <span id="patron-role-tag" class="text-[9px] text-slate-400 text-center leading-tight">
+                    Jazz Trumpeter
+                  </span>
+                </div>
+
+                <!-- Speech Bubble & Patience Meter -->
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <span id="order-kind-pill" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                      Classic
+                    </span>
+                    <div class="flex items-center gap-1.5 flex-1 max-w-[125px]">
+                      <span id="patron-mood-emoji" class="text-xs">😊</span>
+                      <div class="flex-1 h-1.5 bg-navy-800 rounded-full overflow-hidden border border-slate-700">
+                        <div id="patience-fill" class="h-full bg-emerald-400 transition-all duration-300" style="width: 100%"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Stylized Speech Bubble -->
+                  <div class="relative bg-navy-900/95 border border-amber-400/20 rounded-xl p-2.5 shadow-inner">
+                    <p id="patron-speech-text" class="font-display italic text-xs sm:text-sm text-slate-100 leading-snug">
+                      "Evening! Pour me a classic Old Fashioned, stirred slow."
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- COUNTER RIGHT (5 Cols): LIVE COCKTAIL GLASS STAGE -->
+          <div class="sm:col-span-5 bg-navy-950/75 rounded-2xl border border-amber-500/25 p-2.5 sm:p-3 flex flex-col items-center justify-between relative min-h-[152px]">
+            <div class="w-full flex items-center justify-between text-[10px] font-mono">
+              <span id="glass-stage-type" class="text-amber-300 font-bold uppercase">Rocks Glass</span>
+              <span id="glass-stage-prep" class="px-1.5 py-0.5 rounded bg-navy-800 text-slate-300 border border-slate-700">Unmixed</span>
+            </div>
+
+            <!-- Dynamic SVG Cocktail Glass -->
+            <div id="live-glass-container" class="w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center my-0.5">
+              <!-- Rendered dynamically by JS -->
+            </div>
+
+            <!-- Coaster Base & Ice/Garnish Quick Pill -->
+            <div class="w-full flex items-center justify-center gap-1.5 text-[10px] font-mono text-slate-300">
+              <span id="glass-stage-ice" class="px-1.5 py-0.5 rounded bg-navy-900 border border-slate-700/80">No Ice</span>
+              <span id="glass-stage-garnish" class="px-1.5 py-0.5 rounded bg-navy-900 border border-slate-700/80 truncate max-w-[105px]">No Garnish</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- RIGHT PANEL (~48%): DEDICATED RECIPE MAKING & BAR CONTROL CONSOLE     -->
+    <!-- ===================================================================== -->
+    <section aria-label="Cocktail Making Console"
+      class="w-full lg:w-[48%] bg-navy-900 flex flex-col justify-between lg:h-screen lg:overflow-y-auto">
+
+      <!-- TOP HEADER BAR: NIGHT, CASH, STREAK, AUDIO TOGGLES, RECIPE BOOK, UPGRADES -->
+      <header class="sticky top-0 z-20 bg-navy-950/95 backdrop-blur-md border-b border-amber-500/20 px-3 sm:px-5 py-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          
+          <!-- Telemetry Counters -->
+          <div class="flex items-center gap-1.5 sm:gap-2 font-mono text-xs">
+            <div class="px-2.5 py-1 rounded-lg bg-navy-850 border border-amber-500/30 text-amber-300 font-bold">
+              NIGHT <span id="hud-night">1</span> <span class="text-slate-500 font-normal">(<span id="hud-served">0</span>/<span id="hud-target">5</span>)</span>
+            </div>
+
+            <div class="px-2.5 py-1 rounded-lg bg-emerald-950/60 border border-emerald-500/35 text-emerald-300 font-bold">
+              $<span id="hud-cash">0</span>
+            </div>
+
+            <div class="px-2 py-1 rounded-lg bg-amber-950/50 border border-amber-500/30 text-amber-200 font-bold" title="Combo Streak">
+              🔥<span id="hud-streak">0</span>x
+            </div>
+          </div>
+
+          <!-- Utility Modal Buttons -->
+          <div class="flex items-center gap-1.5">
+            <button id="btn-open-recipes" type="button"
+              class="tactile-btn px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 font-bold text-xs flex items-center gap-1">
+              <span>📖</span>
+              <span>Recipe Book</span>
+            </button>
+
+            <button id="btn-open-upgrades" type="button"
+              class="tactile-btn px-2.5 py-1.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/40 text-indigo-200 font-bold text-xs flex items-center gap-1 relative">
+              <span>✨</span>
+              <span>Bar Upgrades</span>
+              <span id="upgrade-ready-dot" class="hidden w-2 h-2 rounded-full bg-emerald-400 animate-ping absolute -top-0.5 -right-0.5"></span>
+            </button>
+
+            <button id="btn-open-reset" type="button" title="Reset Progress"
+              class="tactile-btn px-2 py-1.5 rounded-lg bg-navy-800 hover:bg-rose-950/70 border border-slate-700 hover:border-rose-500/40 text-slate-400 hover:text-rose-300 font-mono text-xs">
+              ↺
+            </button>
+          </div>
+        </div>
+
+        <!-- Procedural Jazz Audio Controls Row -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mt-2 pt-2 border-t border-slate-800/80 text-[11px]">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="btn-audio-bgm" type="button"
+              class="tactile-btn px-2.5 py-1 rounded-md bg-amber-500/20 border border-amber-400/40 text-amber-200 font-bold">
+              🎵 Jazz BGM: ON
+            </button>
+            <button id="btn-audio-sax" type="button"
+              class="tactile-btn px-2.5 py-1 rounded-md bg-navy-800 border border-slate-700 text-slate-300 font-semibold">
+              🎷 Sax Solo: OFF
+            </button>
+            <button id="btn-audio-rain" type="button"
+              class="tactile-btn px-2.5 py-1 rounded-md bg-sky-500/15 border border-sky-400/30 text-sky-200 font-semibold">
+              🌧️ Rain SFX: ON
+            </button>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <span class="text-slate-400 font-mono text-[10px]">VOL</span>
+            <input id="audio-volume" type="range" min="0" max="100" value="65" aria-label="Master Volume"
+              class="w-16 accent-amber-400 h-1 bg-slate-700 rounded-lg cursor-pointer" />
+          </div>
+        </div>
+      </header>
+
+      <!-- CONSOLE BODY: ORDER TICKET + 4 WORKSTATION SECTIONS -->
+      <div class="p-3 sm:p-5 space-y-3.5 flex-1">
+
+        <!-- COMPACT ORDER TICKET BAR -->
+        <div class="rounded-2xl bg-[#f7f2e7] text-slate-900 p-3 border-2 border-amber-500/50 shadow-md">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-dashed border-slate-300">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-slate-900 text-amber-300 font-mono text-[10px] font-bold uppercase">Ticket</span>
+              <span id="ticket-order-title" class="font-display font-bold text-sm sm:text-base text-slate-900">
+                Waiting for Lounge to Open...
+              </span>
+            </div>
+
+            <!-- Capacity Gauge (0 / 4 pours) -->
+            <div class="flex items-center gap-2 font-mono text-xs font-bold">
+              <div id="ticket-pips" class="flex items-center gap-1">
+                <span class="w-2.5 h-2.5 rounded-sm bg-slate-300"></span>
+                <span class="w-2.5 h-2.5 rounded-sm bg-slate-300"></span>
+                <span class="w-2.5 h-2.5 rounded-sm bg-slate-300"></span>
+                <span class="w-2.5 h-2.5 rounded-sm bg-slate-300"></span>
+              </div>
+              <span id="ticket-pour-count" class="text-slate-700">0 / 4 pours</span>
+            </div>
+          </div>
+
+          <!-- Order Clue Hints & Current Drink Tags -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 text-[11px]">
+            <div id="ticket-hints" class="flex flex-wrap items-center gap-1 text-slate-600 font-medium">
+              <span>Click "Open Lounge &amp; Start Night 1" on the left counter to seat your first guest.</span>
+            </div>
+            <div id="ticket-current-tags" class="flex flex-wrap items-center gap-1">
+              <!-- Live tags: Sweet, Tart, Strong, Herbal, Bubbly, Chilled -->
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 1 — GLASSWARE -->
+        <div class="bg-navy-850/90 rounded-2xl border border-slate-800 p-3">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">
+              Section 1 &mdash; Glassware
+            </h2>
+            <span class="text-[11px] text-slate-400">Select vessel</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-glass="rocks"
+              class="glass-card tactile-btn py-2 px-2.5 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 bg-amber-500/20 border-amber-400 text-amber-200">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 4h14l-1 15a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 4z"/><line x1="6" y1="16" x2="18" y2="16"/>
+              </svg>
+              <span>Rocks</span>
+            </button>
+
+            <button type="button" data-glass="coupe"
+              class="glass-card tactile-btn py-2 px-2.5 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 bg-navy-900 border-slate-700 text-slate-300 hover:border-amber-400/50">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 5h16c0 5-3.5 8-8 8s-8-3-8-8z"/><line x1="12" y1="13" x2="12" y2="20"/><line x1="8" y1="20" x2="16" y2="20"/>
+              </svg>
+              <span>Coupe</span>
+            </button>
+
+            <button type="button" data-glass="highball"
+              class="glass-card tactile-btn py-2 px-2.5 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 bg-navy-900 border-slate-700 text-slate-300 hover:border-amber-400/50">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="7" y="2" width="10" height="20" rx="2"/><line x1="7" y1="18" x2="17" y2="18"/>
+              </svg>
+              <span>Highball</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SECTION 2 — SPIRITS, LIQUEURS & MIXERS (8 INTERACTIVE CARDS) -->
+        <div class="bg-navy-850/90 rounded-2xl border border-slate-800 p-3">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">
+              Section 2 &mdash; Spirits, Liqueurs &amp; Mixers
+            </h2>
+            <span class="text-[11px] font-mono text-slate-400">Max 4 pours</span>
+          </div>
+
+          <div id="ingredient-cards-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-2">
+            <!-- Rendered dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- SECTION 3 — PREPARATION & GARNISH -->
+        <div class="bg-navy-850/90 rounded-2xl border border-slate-800 p-3 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">
+              Section 3 &mdash; Preparation &amp; Garnish
+            </h2>
+            <span id="speed-rail-badge" class="hidden text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40">
+              ⚡ Speed Rail Active
+            </span>
+          </div>
+
+          <!-- Ice Toggle + Stir / Shake Technique -->
+          <div class="grid grid-cols-3 gap-2">
+            <button id="btn-toggle-ice" type="button"
+              class="tactile-btn py-2.5 px-2 rounded-xl bg-navy-900 hover:border-sky-400/60 border border-slate-700 text-slate-200 font-bold text-xs flex items-center justify-center gap-1.5">
+              <span>🧊</span>
+              <span id="label-toggle-ice">Add Ice</span>
+            </button>
+
+            <button id="btn-tech-stir" type="button"
+              class="tactile-btn py-2.5 px-2 rounded-xl bg-indigo-950/70 hover:bg-indigo-900/80 border border-indigo-400/40 text-indigo-200 font-bold text-xs flex items-center justify-center gap-1.5">
+              <span>🥄</span>
+              <span>Stir</span>
+            </button>
+
+            <button id="btn-tech-shake" type="button"
+              class="tactile-btn py-2.5 px-2 rounded-xl bg-amber-950/70 hover:bg-amber-900/80 border border-amber-400/40 text-amber-200 font-bold text-xs flex items-center justify-center gap-1.5">
+              <span>🍸</span>
+              <span>Shake</span>
+            </button>
+          </div>
+
+          <!-- Garnish Selector (None, Orange Twist, Cherry, Lime Wheel, Mint Sprig) -->
+          <div>
+            <span class="block text-[11px] font-semibold text-slate-400 mb-1.5">Finishing Garnish:</span>
+            <div class="grid grid-cols-5 gap-1.5">
+              <button type="button" data-garnish="none"
+                class="garnish-pill tactile-btn py-1.5 px-1 rounded-xl border text-[11px] font-bold text-center bg-amber-500/20 border-amber-400 text-amber-200">
+                None
+              </button>
+              <button type="button" data-garnish="orange"
+                class="garnish-pill tactile-btn py-1.5 px-1 rounded-xl border text-[11px] font-semibold text-center bg-navy-900 border-slate-700 text-slate-300 hover:border-amber-400/50">
+                🍊 Twist
+              </button>
+              <button type="button" data-garnish="cherry"
+                class="garnish-pill tactile-btn py-1.5 px-1 rounded-xl border text-[11px] font-semibold text-center bg-navy-900 border-slate-700 text-slate-300 hover:border-amber-400/50">
+                🍒 Cherry
+              </button>
+              <button type="button" data-garnish="lime"
+                class="garnish-pill tactile-btn py-1.5 px-1 rounded-xl border text-[11px] font-semibold text-center bg-navy-900 border-slate-700 text-slate-300 hover:border-amber-400/50">
+                🍋 Lime
+              </button>
+              <button type="button" data-garnish="mint"
+                class="garnish-pill tactile-btn py-1.5 px-1 rounded-xl border text-[11px] font-semibold text-center bg-navy-900 border-slate-700 text-slate-300 hover:border-amber-400/50">
+                🌿 Mint
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SECTION 4 — ACTION FOOTER: DUMP DRINK & GOLDEN SERVE DRINK -->
+      <footer class="sticky bottom-0 z-20 bg-navy-950/95 backdrop-blur-md border-t border-slate-800 px-3 sm:px-5 py-3">
+        <div class="grid grid-cols-12 gap-2.5">
+          <button id="btn-dump-drink" type="button"
+            class="col-span-4 tactile-btn py-3 px-3 rounded-xl bg-rose-950/70 hover:bg-rose-900/80 border border-rose-500/40 text-rose-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5">
+            <span>🗑️</span>
+            <span>Dump Drink</span>
+          </button>
+
+          <button id="btn-serve-drink" type="button" disabled
+            class="col-span-8 tactile-btn py-3 px-4 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-500 hover:from-amber-300 hover:to-amber-400 disabled:from-slate-800 disabled:via-slate-800 disabled:to-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed text-navy-950 font-extrabold text-sm sm:text-base shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2">
+            <span>🛎️</span>
+            <span>Serve Drink</span>
+          </button>
+        </div>
+      </footer>
+
+    </section>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- NON-BLOCKING TOAST NOTIFICATION                                         -->
+  <!-- ======================================================================= -->
+  <div id="toast-banner" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-3 w-[92%] max-w-md">
+    <div id="toast-card" class="rounded-2xl bg-navy-950/95 border border-amber-400/60 px-4 py-3 shadow-2xl backdrop-blur-md flex items-center justify-between gap-3">
+      <div>
+        <div id="toast-title" class="font-bold text-sm text-amber-300">Magnificent Pour!</div>
+        <div id="toast-detail" class="text-xs text-slate-300 mt-0.5">+$24 Drink &bull; +$9 Tip</div>
+      </div>
+      <div id="toast-badge" class="font-mono font-extrabold text-lg text-emerald-400 shrink-0">
+        100%
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 1: INTERACTIVE RECIPE BOOK (SEARCH & FILTER)                      -->
+  <!-- ======================================================================= -->
+  <div id="modal-recipes" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-navy-900 border border-amber-500/40 rounded-3xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-800 bg-navy-950/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">📖</span>
+          <div>
+            <h2 class="font-display font-bold text-xl text-amber-200">Midnight Jazz Lounge Recipe Book</h2>
+            <p class="text-xs text-slate-400">Standard 4-pour house formulas, glassware &amp; preparation notes</p>
+          </div>
+        </div>
+        <button type="button" data-close-modal="modal-recipes"
+          class="self-end sm:self-auto tactile-btn w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold flex items-center justify-center">
+          ✕
+        </button>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="px-5 py-3 bg-navy-850/90 border-b border-slate-800 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+        <input id="recipe-search-input" type="text" placeholder="Search cocktail, spirit, or flavor tag..."
+          class="px-3.5 py-2 rounded-xl bg-navy-950 border border-slate-700 focus:border-amber-400 focus:outline-none text-xs sm:text-sm text-slate-100 placeholder-slate-500 flex-1" />
+
+        <div id="recipe-filter-pills" class="flex flex-wrap items-center gap-1.5 text-xs">
+          <button type="button" data-rfilter="all" class="rfilter-btn px-2.5 py-1.5 rounded-lg font-bold bg-amber-500 text-navy-950">All</button>
+          <button type="button" data-rfilter="rocks" class="rfilter-btn px-2.5 py-1.5 rounded-lg font-semibold bg-navy-950 text-slate-300 border border-slate-700">Rocks</button>
+          <button type="button" data-rfilter="coupe" class="rfilter-btn px-2.5 py-1.5 rounded-lg font-semibold bg-navy-950 text-slate-300 border border-slate-700">Coupe</button>
+          <button type="button" data-rfilter="highball" class="rfilter-btn px-2.5 py-1.5 rounded-lg font-semibold bg-navy-950 text-slate-300 border border-slate-700">Highball</button>
+          <button type="button" data-rfilter="stirred" class="rfilter-btn px-2.5 py-1.5 rounded-lg font-semibold bg-navy-950 text-slate-300 border border-slate-700">Stirred</button>
+          <button type="button" data-rfilter="shaken" class="rfilter-btn px-2.5 py-1.5 rounded-lg font-semibold bg-navy-950 text-slate-300 border border-slate-700">Shaken</button>
+        </div>
+      </div>
+
+      <div id="recipe-cards-list" class="p-4 sm:p-5 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 2: BAR UPGRADES SHOP                                              -->
+  <!-- ======================================================================= -->
+  <div id="modal-upgrades" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-navy-900 border border-indigo-400/40 rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-800 bg-navy-950/90 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">✨</span>
+          <div>
+            <h2 class="font-display font-bold text-xl text-indigo-200">Lounge &amp; Bar Upgrades</h2>
+            <p class="text-xs text-slate-400">Reinvest your earnings into craft gear, live music &amp; lounge capacity</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="font-mono text-sm font-bold px-3 py-1 rounded-xl bg-emerald-950/80 border border-emerald-500/40 text-emerald-300">
+            $<span id="shop-balance">0</span>
+          </span>
+          <button type="button" data-close-modal="modal-upgrades"
+            class="tactile-btn w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold flex items-center justify-center">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <div id="upgrades-list-container" class="p-4 sm:p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 3: VINTAGE THERMAL CLOSING RECEIPT                                -->
+  <!-- ======================================================================= -->
+  <div id="modal-receipt" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#f8f4ea] text-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border-4 border-amber-500/40">
+      <div class="text-center border-b-2 border-dashed border-slate-300 pb-4 mb-4">
+        <div class="font-display font-extrabold text-xl tracking-widest uppercase text-slate-900">
+          MIDNIGHT JAZZ LOUNGE
+        </div>
+        <div class="font-mono text-xs text-slate-500 mt-1">
+          THERMAL CLOSING RECEIPT &bull; NIGHT <span id="rcpt-night">1</span>
+        </div>
+      </div>
+
+      <div class="font-mono text-xs sm:text-sm space-y-2.5 border-b-2 border-dashed border-slate-300 pb-4 mb-4">
+        <div class="flex justify-between">
+          <span class="text-slate-600">Guests Served:</span>
+          <span class="font-bold"><span id="rcpt-guests">5</span> Patrons</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-600">Average Accuracy:</span>
+          <span class="font-bold text-indigo-700"><span id="rcpt-accuracy">96</span>%</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-600">Drink Sales:</span>
+          <span class="font-bold">$<span id="rcpt-sales">120</span></span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-600">Gratuity &amp; Streak Tips:</span>
+          <span class="font-bold text-amber-700">+$<span id="rcpt-tips">38</span></span>
+        </div>
+        <div class="flex justify-between pt-2.5 border-t border-slate-300 text-base font-extrabold">
+          <span>NET SHIFT EARNINGS:</span>
+          <span class="text-emerald-700">$<span id="rcpt-total">158</span></span>
+        </div>
+      </div>
+
+      <div class="bg-amber-100/90 border border-amber-300 rounded-xl p-3 text-xs text-amber-950 mb-5">
+        <span class="font-bold">🎷 Next Night Forecast:</span>
+        <span id="rcpt-forecast">Night 2 introduces Custom Vibe Requests where guests describe their flavor mood!</span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="btn-rcpt-upgrades" type="button"
+          class="tactile-btn py-3 px-3 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5">
+          <span>✨</span>
+          <span>Bar Upgrades</span>
+        </button>
+
+        <button id="btn-rcpt-next-night" type="button"
+          class="tactile-btn py-3 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5">
+          <span>🌙</span>
+          <span>Start Next Night</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 4: RESET PROGRESS CONFIRMATION                                    -->
+  <!-- ======================================================================= -->
+  <div id="modal-reset" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-navy-900 border border-rose-500/40 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl">
+      <div class="w-12 h-12 rounded-2xl bg-rose-500/20 text-rose-400 flex items-center justify-center text-2xl mx-auto mb-3">
+        ⚠️
+      </div>
+      <h3 class="font-display font-bold text-xl text-white mb-1.5">Reset Lounge Save?</h3>
+      <p class="text-xs text-slate-300 mb-5 leading-relaxed">
+        This will reset your cash to $0, clear purchased upgrades, and return to Night 1.
+      </p>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" data-close-modal="modal-reset"
+          class="tactile-btn py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs">
+          Cancel
+        </button>
+        <button id="btn-confirm-reset" type="button"
+          class="tactile-btn py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs">
+          Reset Bar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- COMPLETE GAME ENGINE, PROCEDURAL WEB AUDIO JAZZ & SVG RENDERERS         -->
+  <!-- ======================================================================= -->
+  <script>
+    /**
+     * ==========================================================================
+     * 1. CORE DATA: 8 INGREDIENTS, 8+ RECIPES, PATRONS, VIBE ORDERS & UPGRADES
+     * ==========================================================================
+     */
+    const INGREDIENTS = [
+      {
+        id: 'bourbon',
+        name: 'Bourbon',
+        shortName: 'Bourbon',
+        color: '#c26d1f',
+        capColor: '#78350f',
+        bottleShape: 'square',
+        tags: ['Strong', 'Sweet'],
+        carbonated: false
+      },
+      {
+        id: 'gin',
+        name: 'London Gin',
+        shortName: 'Gin',
+        color: '#6ee7b7',
+        capColor: '#065f46',
+        bottleShape: 'tall',
+        tags: ['Strong', 'Herbal'],
+        carbonated: false
+      },
+      {
+        id: 'rum',
+        name: 'White Rum',
+        shortName: 'Rum',
+        color: '#bae6fd',
+        capColor: '#0369a1',
+        bottleShape: 'round',
+        tags: ['Strong', 'Sweet'],
+        carbonated: false
+      },
+      {
+        id: 'vermouth',
+        name: 'Sweet Vermouth',
+        shortName: 'Vermouth',
+        color: '#be123c',
+        capColor: '#4c0519',
+        bottleShape: 'tall',
+        tags: ['Herbal', 'Sweet'],
+        carbonated: false
+      },
+      {
+        id: 'elderflower',
+        name: 'Elderflower',
+        shortName: 'Elderflwr',
+        color: '#fde047',
+        capColor: '#a16207',
+        bottleShape: 'slender',
+        tags: ['Herbal', 'Sweet'],
+        carbonated: false
+      },
+      {
+        id: 'lemon',
+        name: 'Fresh Lemon',
+        shortName: 'Lemon',
+        color: '#bef264',
+        capColor: '#4d7c0f',
+        bottleShape: 'round',
+        tags: ['Tart'],
+        carbonated: false
+      },
+      {
+        id: 'syrup',
+        name: 'Simple Syrup',
+        shortName: 'Syrup',
+        color: '#e2e8f0',
+        capColor: '#475569',
+        bottleShape: 'slender',
+        tags: ['Sweet'],
+        carbonated: false
+      },
+      {
+        id: 'soda',
+        name: 'Club Soda',
+        shortName: 'Soda',
+        color: '#38bdf8',
+        capColor: '#0284c7',
+        bottleShape: 'siphon',
+        tags: ['Bubbly'],
+        carbonated: true
+      }
+    ];
+
+    const RECIPES = [
+      {
+        id: 'old_fashioned',
+        name: 'Old Fashioned',
+        glass: 'rocks',
+        ice: true,
+        technique: 'stirred',
+        garnish: 'orange',
+        ingredients: { bourbon: 2, vermouth: 1, syrup: 1 },
+        tags: ['Strong', 'Sweet', 'Herbal', 'Chilled'],
+        basePrice: 24,
+        signature: false,
+        desc: 'Rich oak bourbon tempered with sweet vermouth and cane syrup, stirred over crystal ice with an orange twist.'
+      },
+      {
+        id: 'whiskey_sour',
+        name: 'Whiskey Sour',
+        glass: 'rocks',
+        ice: true,
+        technique: 'shaken',
+        garnish: 'cherry',
+        ingredients: { bourbon: 2, lemon: 1, syrup: 1 },
+        tags: ['Strong', 'Tart', 'Sweet', 'Chilled'],
+        basePrice: 24,
+        signature: false,
+        desc: 'Bold bourbon shaken briskly with bright fresh lemon juice and simple syrup, crowned with a cherry.'
+      },
+      {
+        id: 'negroni',
+        name: 'Negroni',
+        glass: 'rocks',
+        ice: true,
+        technique: 'stirred',
+        garnish: 'orange',
+        ingredients: { gin: 2, vermouth: 2 },
+        tags: ['Strong', 'Herbal', 'Sweet', 'Chilled'],
+        basePrice: 26,
+        signature: false,
+        desc: 'An iconic herbal aperitif of botanical London gin and ruby vermouth stirred smooth over ice.'
+      },
+      {
+        id: 'gin_fizz',
+        name: 'Gin Fizz',
+        glass: 'highball',
+        ice: true,
+        technique: 'shaken',
+        garnish: 'lime',
+        ingredients: { gin: 1, lemon: 1, syrup: 1, soda: 1 },
+        tags: ['Strong', 'Tart', 'Sweet', 'Bubbly', 'Chilled'],
+        basePrice: 25,
+        signature: false,
+        desc: 'Effervescent and crisp: botanical gin, fresh lemon, and syrup shaken frothy and topped with club soda.'
+      },
+      {
+        id: 'daiquiri',
+        name: 'Daiquiri',
+        glass: 'coupe',
+        ice: false,
+        technique: 'shaken',
+        garnish: 'lime',
+        ingredients: { rum: 2, lemon: 1, syrup: 1 },
+        tags: ['Strong', 'Tart', 'Sweet', 'Chilled'],
+        basePrice: 24,
+        signature: false,
+        desc: 'Clean, snappy white rum shaken ice-cold with fresh lemon and simple syrup, strained up into a coupe.'
+      },
+      {
+        id: 'manhattan',
+        name: 'Manhattan',
+        glass: 'coupe',
+        ice: false,
+        technique: 'stirred',
+        garnish: 'cherry',
+        ingredients: { bourbon: 2, vermouth: 2 },
+        tags: ['Strong', 'Herbal', 'Sweet', 'Chilled'],
+        basePrice: 26,
+        signature: false,
+        desc: 'Timeless midnight elegance—warming bourbon and aromatic sweet vermouth stirred silky smooth in a coupe.'
+      },
+      {
+        id: 'tom_collins',
+        name: 'Tom Collins',
+        glass: 'highball',
+        ice: true,
+        technique: 'stirred',
+        garnish: 'mint',
+        ingredients: { gin: 2, lemon: 1, soda: 1 },
+        tags: ['Strong', 'Tart', 'Bubbly', 'Chilled'],
+        basePrice: 25,
+        signature: false,
+        desc: 'Tall, sparkling, and refreshing—London gin, tart lemon, and lively club soda stirred over ice with mint.'
+      },
+      {
+        id: 'midnight_boulevardier',
+        name: 'Midnight Boulevardier',
+        glass: 'rocks',
+        ice: true,
+        technique: 'stirred',
+        garnish: 'orange',
+        ingredients: { bourbon: 2, vermouth: 1, elderflower: 1 },
+        tags: ['Strong', 'Herbal', 'Sweet', 'Chilled'],
+        basePrice: 28,
+        signature: false,
+        desc: 'Our house riff on a classic: bourbon, sweet vermouth, and floral elderflower stirred with an orange twist.'
+      },
+      // Unlocked via Late-Night Lounge Expansion Upgrade
+      {
+        id: 'elderflower_royale',
+        name: 'Elderflower Royale',
+        glass: 'coupe',
+        ice: false,
+        technique: 'shaken',
+        garnish: 'mint',
+        ingredients: { gin: 1, elderflower: 1, lemon: 1, soda: 1 },
+        tags: ['Strong', 'Herbal', 'Tart', 'Bubbly', 'Chilled'],
+        basePrice: 34,
+        signature: true,
+        desc: 'Signature special: floral elderflower liqueur, London gin, bright lemon, and sparkling club soda.'
+      },
+      {
+        id: 'midnight_serenade',
+        name: 'Midnight Serenade',
+        glass: 'highball',
+        ice: true,
+        technique: 'stirred',
+        garnish: 'mint',
+        ingredients: { rum: 1, elderflower: 1, lemon: 1, soda: 1 },
+        tags: ['Strong', 'Herbal', 'Tart', 'Bubbly', 'Chilled'],
+        basePrice: 34,
+        signature: true,
+        desc: 'Signature special: smooth white rum, fragrant elderflower, crisp citrus, and effervescent soda over ice.'
+      }
+    ];
+
+    const VIBE_REQUESTS = [
+      {
+        id: 'vibe_strong_herbal_rocks',
+        title: 'Strong, Herbal & Stirred on Rocks',
+        dialogue: '"Long night at the studio... make me something strong, herbal, and stirred over ice with an orange twist."',
+        hints: ['Strong', 'Herbal', 'Stirred', 'Rocks + Ice', 'Orange Twist'],
+        basePrice: 30,
+        evaluate(d) {
+          return [
+            { ok: d.totalPours >= 3, label: 'At least 3 pours' },
+            { ok: d.tags.has('Strong') && d.tags.has('Herbal'), label: 'Strong & Herbal profile' },
+            { ok: d.technique === 'stirred', label: 'Stirred smoothly' },
+            { ok: d.glass === 'rocks' && d.ice, label: 'Rocks glass with ice' },
+            { ok: d.garnish === 'orange', label: 'Orange twist garnish' }
+          ];
+        }
+      },
+      {
+        id: 'vibe_tart_bubbly_tall',
+        title: 'Bright, Tart & Bubbly Refresher',
+        dialogue: '"Something bright, tart, and bubbly in a tall glass to wake me up—and crown it with fresh mint."',
+        hints: ['Tart', 'Bubbly', 'Highball', 'Mint Sprig', 'Min 3 pours'],
+        basePrice: 28,
+        evaluate(d) {
+          return [
+            { ok: d.totalPours >= 3, label: 'At least 3 pours' },
+            { ok: d.tags.has('Tart') && d.tags.has('Bubbly'), label: 'Tart & Bubbly flavors' },
+            { ok: d.glass === 'highball', label: 'Highball glass' },
+            { ok: d.garnish === 'mint', label: 'Mint sprig garnish' }
+          ];
+        }
+      },
+      {
+        id: 'vibe_shaken_coupe_tart',
+        title: 'Crisp Shaken Coupe (No Ice)',
+        dialogue: '"Shake me something strong, sweet, and tart—served straight up in a coupe with no ice and a lime wheel."',
+        hints: ['Strong + Sweet + Tart', 'Shaken', 'Coupe (No Ice)', 'Lime Wheel'],
+        basePrice: 29,
+        evaluate(d) {
+          return [
+            { ok: d.totalPours >= 3, label: 'At least 3 pours' },
+            { ok: d.tags.has('Strong') && d.tags.has('Sweet') && d.tags.has('Tart'), label: 'Strong, Sweet & Tart' },
+            { ok: d.technique === 'shaken', label: 'Shaken cold' },
+            { ok: d.glass === 'coupe' && !d.ice, label: 'Coupe with no ice' },
+            { ok: d.garnish === 'lime', label: 'Lime wheel garnish' }
+          ];
+        }
+      },
+      {
+        id: 'vibe_bourbon_cherry',
+        title: 'Warm Bourbon & Cherry Nightcap',
+        dialogue: '"Keep it cozy—pour me a strong bourbon drink that leans sweet, stirred or shaken, finished with a cherry."',
+        hints: ['Bourbon Base', 'Strong + Sweet', 'Cherry Garnish', 'Min 3 pours'],
+        basePrice: 28,
+        evaluate(d) {
+          return [
+            { ok: (d.counts.bourbon || 0) >= 1, label: 'Contains Bourbon' },
+            { ok: d.totalPours >= 3, label: 'At least 3 pours' },
+            { ok: d.tags.has('Sweet'), label: 'Sweet balance' },
+            { ok: d.garnish === 'cherry', label: 'Cherry garnish' }
+          ];
+        }
+      },
+      {
+        id: 'vibe_floral_bubbly',
+        title: 'Floral Elderflower Highball',
+        dialogue: '"Surprise me with something aromatic using elderflower and bubbly soda over ice—light, herbal, and sweet."',
+        hints: ['Elderflower', 'Bubbly + Herbal', 'With Ice', 'Min 3 pours'],
+        basePrice: 30,
+        evaluate(d) {
+          return [
+            { ok: (d.counts.elderflower || 0) >= 1, label: 'Contains Elderflower' },
+            { ok: d.tags.has('Bubbly'), label: 'Bubbly finish' },
+            { ok: d.ice, label: 'Served over ice' },
+            { ok: d.totalPours >= 3, label: 'At least 3 pours' }
+          ];
+        }
+      }
+    ];
+
+    const PATRONS = [
+      {
+        id: 'miles',
+        name: 'Miles',
+        role: 'Jazz Trumpeter',
+        skin: '#8d5524',
+        hair: '#0f172a',
+        suit: '#1e293b',
+        tie: '#f59e0b',
+        hat: 'fedora',
+        glasses: false
+      },
+      {
+        id: 'claire',
+        name: 'Claire',
+        role: 'Noir Novelist',
+        skin: '#f3c6a5',
+        hair: '#1e293b',
+        suit: '#4c0519',
+        tie: '#fbbf24',
+        hat: 'beret',
+        glasses: true
+      },
+      {
+        id: 'vance',
+        name: 'Detective Vance',
+        role: 'Precinct 9',
+        skin: '#d99b72',
+        hair: '#475569',
+        suit: '#334155',
+        tie: '#38bdf8',
+        hat: 'none',
+        glasses: false
+      },
+      {
+        id: 'elena',
+        name: 'Elena',
+        role: 'Midnight Architect',
+        skin: '#f5d0b5',
+        hair: '#78350f',
+        suit: '#064e3b',
+        tie: '#fcd34d',
+        hat: 'none',
+        glasses: true
+      },
+      {
+        id: 'julian',
+        name: 'Julian',
+        role: 'Vinyl Collector',
+        skin: '#c68642',
+        hair: '#111827',
+        suit: '#312e81',
+        tie: '#f43f5e',
+        hat: 'none',
+        glasses: false
+      }
+    ];
+
+    const BAR_UPGRADES = [
+      {
+        id: 'topShelfDecanters',
+        name: 'Top-Shelf Decanters',
+        cost: 65,
+        icon: '🥃',
+        desc: 'Crystal backbar decanters boost base drink payout by +25% on every order.'
+      },
+      {
+        id: 'crystalBarware',
+        name: 'Crystal & Brass Barware',
+        cost: 80,
+        icon: '🍸',
+        desc: 'Hand-cut glassware and weighted barspoons increase all patron tips by +30%.'
+      },
+      {
+        id: 'saxResidency',
+        name: 'Live Saxophonist Residency',
+        cost: 95,
+        icon: '🎷',
+        desc: 'Unlocks melodic procedural jazz sax solos in the BGM and grants +20% patron patience.'
+      },
+      {
+        id: 'speedRail',
+        name: "Master Bartender's Speed Rail",
+        cost: 110,
+        icon: '⚡',
+        desc: 'Adds +$8 combo streak bonus per streak level and speeds up shake/stir prep.'
+      },
+      {
+        id: 'loungeExpansion',
+        name: 'Late-Night Lounge Expansion',
+        cost: 135,
+        icon: '🌃',
+        desc: 'Adds +1 extra patron per night (6 total) and unlocks 2 high-paying Signature Specials.'
+      }
+    ];
+
+    /**
+     * ==========================================================================
+     * 2. PROCEDURAL WEB AUDIO API JAZZ LOUNGE & TACTILE BAR SFX ENGINE
+     * ==========================================================================
+     */
+    class MidnightJazzAudio {
+      constructor() {
+        this.ctx = null;
+        this.masterGain = null;
+        this.bgmGain = null;
+        this.rainGain = null;
+        this.sfxGain = null;
+
+        this.bgmOn = true;
+        this.saxOn = false;
+        this.rainOn = true;
+        this.volume = 0.65;
+
+        this.isLoopRunning = false;
+        this.step = 0;
+        this.timer = null;
+
+        // ii - V - I - vi Jazz Progression in C Major / D Dorian (Warm Midnight 82 BPM)
+        this.bpm = 82;
+        this.progression = [
+          // ii7: Dm9
+          { bass: [38, 41, 45, 48], rhodes: [53, 57, 60, 64], sax: [62, 65, 69, 72, 74, 76] },
+          // V13: G13
+          { bass: [43, 47, 50, 41], rhodes: [53, 59, 62, 64], sax: [62, 65, 67, 71, 74, 77] },
+          // Imaj9: Cmaj9
+          { bass: [36, 40, 43, 47], rhodes: [52, 55, 59, 62], sax: [60, 64, 67, 71, 74, 76] },
+          // vi7b5 / A7alt: A7#9
+          { bass: [45, 49, 52, 43], rhodes: [55, 61, 64, 66], sax: [61, 64, 67, 70, 73, 76] }
+        ];
+      }
+
+      ensureContext() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          this.ctx = new AudioCtx();
+
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = this.volume;
+          this.masterGain.connect(this.ctx.destination);
+
+          this.bgmGain = this.ctx.createGain();
+          this.bgmGain.gain.value = this.bgmOn ? 0.55 : 0;
+          this.bgmGain.connect(this.masterGain);
+
+          this.rainGain = this.ctx.createGain();
+          this.rainGain.gain.value = this.rainOn ? 0.22 : 0;
+          this.rainGain.connect(this.masterGain);
+
+          this.sfxGain = this.ctx.createGain();
+          this.sfxGain.gain.value = 0.85;
+          this.sfxGain.connect(this.masterGain);
+
+          this.startRainAmbience();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      midiToFreq(midi) {
+        return 440 * Math.pow(2, (midi - 69) / 12);
+      }
+
+      setVolume(val) {
+        this.volume = val;
+        if (this.masterGain && this.ctx) {
+          this.masterGain.gain.setTargetAtTime(val, this.ctx.currentTime, 0.04);
+        }
+      }
+
+      toggleBgm() {
+        this.ensureContext();
+        this.bgmOn = !this.bgmOn;
+        if (this.bgmGain && this.ctx) {
+          this.bgmGain.gain.setTargetAtTime(this.bgmOn ? 0.55 : 0, this.ctx.currentTime, 0.08);
+        }
+        if (this.bgmOn && !this.isLoopRunning) {
+          this.startJazzLoop();
+        }
+        return this.bgmOn;
+      }
+
+      toggleSax(forceState = null) {
+        this.ensureContext();
+        this.saxOn = forceState !== null ? forceState : !this.saxOn;
+        if (this.saxOn && this.bgmOn && !this.isLoopRunning) {
+          this.startJazzLoop();
+        }
+        return this.saxOn;
+      }
+
+      toggleRain() {
+        this.ensureContext();
+        this.rainOn = !this.rainOn;
+        if (this.rainGain && this.ctx) {
+          this.rainGain.gain.setTargetAtTime(this.rainOn ? 0.22 : 0, this.ctx.currentTime, 0.08);
+        }
+        return this.rainOn;
+      }
+
+      startRainAmbience() {
+        if (!this.ctx) return;
+        const bufferSize = this.ctx.sampleRate * 2;
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99765 * b0 + white * 0.099046;
+          b1 = 0.96300 * b1 + white * 0.2965164;
+          b2 = 0.57000 * b2 + white * 1.0526913;
+          data[i] = (b0 + b1 + b2 + white * 0.1848) * 0.045;
+        }
+
+        const src = this.ctx.createBufferSource();
+        src.buffer = buffer;
+        src.loop = true;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 780;
+
+        src.connect(filter);
+        filter.connect(this.rainGain);
+        src.start();
+      }
+
+      startJazzLoop() {
+        this.ensureContext();
+        if (!this.ctx || this.isLoopRunning) return;
+        this.isLoopRunning = true;
+        this.step = 0;
+
+        const tick = () => {
+          if (!this.isLoopRunning) return;
+          const beatSec = 60 / this.bpm;
+          const eighthSec = beatSec / 2;
+
+          // Swing eighth-note timing offset
+          const isOffBeat = this.step % 2 === 1;
+          const swingOffset = isOffBeat ? eighthSec * 0.25 : 0;
+          const now = this.ctx.currentTime + swingOffset;
+
+          const barIdx = Math.floor(this.step / 8) % this.progression.length;
+          const beatInBar = Math.floor((this.step % 8) / 2);
+          const chord = this.progression[barIdx];
+
+          // 1. Walking Upright Bass (Quarter notes)
+          if (!isOffBeat) {
+            this.playUprightBass(chord.bass[beatInBar], now, beatSec * 0.92);
+          }
+
+          // 2. Warm Rhodes Electric Piano (Beat 1 & syncopated Beat 2.5)
+          if (this.step % 8 === 0) {
+            this.playRhodesChord(chord.rhodes, now, beatSec * 1.75);
+          } else if (this.step % 8 === 3) {
+            this.playRhodesChord(chord.rhodes, now, beatSec * 2.1);
+          }
+
+          // 3. Brushed Swing Ride Cymbal & Soft Snare Ghost Note
+          if (!isOffBeat || beatInBar === 1 || beatInBar === 3) {
+            const isBackbeat = beatInBar === 1 || beatInBar === 3;
+            this.playBrushRide(now, isBackbeat ? 0.055 : 0.028);
+            if (!isOffBeat && beatInBar === 3) {
+              this.playBrushSnare(now, 0.032);
+            }
+          }
+
+          // 4. Generative Jazz Saxophone Solo Melody (when enabled/unlocked)
+          if (this.saxOn && Math.random() < (isOffBeat ? 0.38 : 0.56)) {
+            const note = chord.sax[Math.floor(Math.random() * chord.sax.length)];
+            const len = eighthSec * (Math.random() < 0.45 ? 2.2 : 1.15);
+            this.playSaxSoloNote(note, now, len);
+          }
+
+          this.step++;
+          this.timer = setTimeout(tick, eighthSec * 1000);
+        };
+
+        tick();
+      }
+
+      playUprightBass(midi, time, duration) {
+        if (!this.ctx || !this.bgmOn) return;
+        const freq = this.midiToFreq(midi);
+        const osc = this.ctx.createOscillator();
+        const sub = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, time);
+        sub.type = 'sine';
+        sub.frequency.setValueAtTime(freq, time);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(320, time);
+        filter.frequency.exponentialRampToValueAtTime(135, time + duration);
+
+        gain.gain.setValueAtTime(0.001, time);
+        gain.gain.linearRampToValueAtTime(0.32, time + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + duration);
+
+        osc.connect(filter);
+        sub.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.bgmGain);
+
+        osc.start(time);
+        sub.start(time);
+        osc.stop(time + duration + 0.02);
+        sub.stop(time + duration + 0.02);
+      }
+
+      playRhodesChord(notes, time, duration) {
+        if (!this.ctx || !this.bgmOn) return;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1020, time);
+        filter.frequency.exponentialRampToValueAtTime(480, time + duration);
+        filter.connect(this.bgmGain);
+
+        notes.forEach((midi, idx) => {
+          const freq = this.midiToFreq(midi);
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(freq, time);
+          osc.detune.setValueAtTime((idx - 1.5) * 4, time);
+
+          gain.gain.setValueAtTime(0.001, time);
+          gain.gain.linearRampToValueAtTime(0.062, time + 0.035);
+          gain.gain.exponentialRampToValueAtTime(0.001, time + duration);
+
+          osc.connect(gain);
+          gain.connect(filter);
+          osc.start(time);
+          osc.stop(time + duration + 0.03);
+        });
+      }
+
+      playBrushRide(time, level) {
+        if (!this.ctx || !this.bgmOn) return;
+        const size = Math.floor(this.ctx.sampleRate * 0.075);
+        const buf = this.ctx.createBuffer(1, size, this.ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < size; i++) data[i] = Math.random() * 2 - 1;
+
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = buf;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 5400;
+        filter.Q.value = 1.6;
+
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(level, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + 0.07);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.bgmGain);
+        noise.start(time);
+      }
+
+      playBrushSnare(time, level) {
+        if (!this.ctx || !this.bgmOn) return;
+        const size = Math.floor(this.ctx.sampleRate * 0.11);
+        const buf = this.ctx.createBuffer(1, size, this.ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < size; i++) data[i] = Math.random() * 2 - 1;
+
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = buf;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 1850;
+        filter.Q.value = 1.1;
+
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(level, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + 0.1);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.bgmGain);
+        noise.start(time);
+      }
+
+      playSaxSoloNote(midi, time, duration) {
+        if (!this.ctx || !this.bgmOn) return;
+        const freq = this.midiToFreq(midi);
+        const osc = this.ctx.createOscillator();
+        const vib = this.ctx.createOscillator();
+        const vibGain = this.ctx.createGain();
+        const filter = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, time);
+
+        vib.type = 'sine';
+        vib.frequency.value = 5.4;
+        vibGain.gain.value = 4.5;
+        vib.connect(vibGain);
+        vibGain.connect(osc.frequency);
+
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(920, time);
+        filter.Q.value = 1.9;
+
+        gain.gain.setValueAtTime(0.001, time);
+        gain.gain.linearRampToValueAtTime(0.072, time + 0.06);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + duration);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.bgmGain);
+
+        osc.start(time);
+        vib.start(time);
+        osc.stop(time + duration + 0.03);
+        vib.stop(time + duration + 0.03);
+      }
+
+      /* ---------------- TACTILE BAR SOUND EFFECTS ---------------- */
+
+      playPour() {
+        this.ensureContext();
+        if (!this.ctx) return;
+        const t = this.ctx.currentTime;
+        const size = Math.floor(this.ctx.sampleRate * 0.25);
+        const buf = this.ctx.createBuffer(1, size, this.ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < size; i++) data[i] = Math.random() * 2 - 1;
+
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = buf;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(580, t);
+        filter.frequency.exponentialRampToValueAtTime(1480, t + 0.23);
+        filter.Q.value = 3.0;
+
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(0.01, t);
+        gain.gain.linearRampToValueAtTime(0.24, t + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.sfxGain);
+        noise.start(t);
+      }
+
+      playIceClink() {
+        this.ensureContext();
+        if (!this.ctx) return;
+        [0, 0.075].forEach((offset, i) => {
+          const t = this.ctx.currentTime + offset;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(i === 0 ? 2420 : 3260, t);
+          osc.frequency.exponentialRampToValueAtTime(1700, t + 0.09);
+          gain.gain.setValueAtTime(0.18, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
+          osc.connect(gain);
+          gain.connect(this.sfxGain);
+          osc.start(t);
+          osc.stop(t + 0.11);
+        });
+      }
+
+      playShaker(fast = false) {
+        this.ensureContext();
+        if (!this.ctx) return;
+        const count = fast ? 4 : 6;
+        const gap = fast ? 0.085 : 0.11;
+        for (let i = 0; i < count; i++) {
+          const t = this.ctx.currentTime + i * gap;
+          const size = Math.floor(this.ctx.sampleRate * 0.06);
+          const buf = this.ctx.createBuffer(1, size, this.ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let j = 0; j < size; j++) data[j] = Math.random() * 2 - 1;
+
+          const noise = this.ctx.createBufferSource();
+          noise.buffer = buf;
+
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'highpass';
+          filter.frequency.value = 2500;
+
+          const gain = this.ctx.createGain();
+          gain.gain.setValueAtTime(0.22, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.055);
+
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.sfxGain);
+          noise.start(t);
+        }
+      }
+
+      playStirChime(fast = false) {
+        this.ensureContext();
+        if (!this.ctx) return;
+        const count = fast ? 3 : 4;
+        const gap = fast ? 0.11 : 0.15;
+        for (let i = 0; i < count; i++) {
+          const t = this.ctx.currentTime + i * gap;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(2750 + i * 180, t);
+          gain.gain.setValueAtTime(0.12, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.075);
+          osc.connect(gain);
+          gain.connect(this.sfxGain);
+          osc.start(t);
+          osc.stop(t + 0.08);
+        }
+      }
+
+      playGarnishSnap() {
+        this.ensureContext();
+        if (!this.ctx) return;
+        const t = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(540, t);
+        osc.frequency.exponentialRampToValueAtTime(920, t + 0.075);
+        gain.gain.setValueAtTime(0.16, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.085);
+        osc.connect(gain);
+        gain.connect(this.sfxGain);
+        osc.start(t);
+        osc.stop(t + 0.09);
+      }
+
+      playDumpDrain() {
+        this.ensureContext();
+        if (!this.ctx) return;
+        const t = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(360, t);
+        osc.frequency.exponentialRampToValueAtTime(105, t + 0.2);
+        gain.gain.setValueAtTime(0.18, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.21);
+        osc.connect(gain);
+        gain.connect(this.sfxGain);
+        osc.start(t);
+        osc.stop(t + 0.22);
+      }
+
+      playCashRegisterBell(isSuccess = true) {
+        this.ensureContext();
+        if (!this.ctx) return;
+        const freqs = isSuccess ? [783.99, 1046.5, 1567.98] : [440, 349.23];
+        freqs.forEach((f, idx) => {
+          const t = this.ctx.currentTime + idx * 0.085;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, t);
+          gain.gain.setValueAtTime(0.2, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
+          osc.connect(gain);
+          gain.connect(this.sfxGain);
+          osc.start(t);
+          osc.stop(t + 0.38);
+        });
+      }
+    }
+
+    /**
+     * ==========================================================================
+     * 3. RAIN-STREAKED LOUNGE WINDOW & CITY SKYLINE CANVAS
+     * ==========================================================================
+     */
+    class LoungeWindowCanvas {
+      constructor(canvasId) {
+        this.canvas = document.getElementById(canvasId);
+        this.ctx = this.canvas.getContext('2d');
+        this.drops = [];
+        this.buildings = [
+          { x: 0.04, w: 0.08, h: 0.55 },
+          { x: 0.13, w: 0.10, h: 0.72 },
+          { x: 0.24, w: 0.07, h: 0.48 },
+          { x: 0.68, w: 0.09, h: 0.68 },
+          { x: 0.78, w: 0.11, h: 0.58 },
+          { x: 0.90, w: 0.08, h: 0.75 }
+        ];
+
+        window.addEventListener('resize', () => this.resize());
+        this.resize();
+        this.initDrops();
+        this.loop();
+      }
+
+      resize() {
+        const rect = this.canvas.parentElement.getBoundingClientRect();
+        this.canvas.width = rect.width || 640;
+        this.canvas.height = Math.max(240, rect.height * 0.65);
+      }
+
+      initDrops() {
+        this.drops = Array.from({ length: 65 }, () => ({
+          x: Math.random() * this.canvas.width,
+          y: Math.random() * this.canvas.height,
+          len: 12 + Math.random() * 20,
+          speed: 3.8 + Math.random() * 4.5,
+          alpha: 0.14 + Math.random() * 0.28
+        }));
+      }
+
+      loop() {
+        const { width, height } = this.canvas;
+        this.ctx.clearRect(0, 0, width, height);
+
+        // Distant Midnight City Silhouette & Warm Lit Windows
+        this.buildings.forEach((b, idx) => {
+          const bx = b.x * width;
+          const bw = b.w * width;
+          const bh = b.h * height;
+          const by = height - bh;
+
+          this.ctx.fillStyle = 'rgba(11, 14, 23, 0.75)';
+          this.ctx.fillRect(bx, by, bw, bh);
+
+          // Tiny amber/indigo apartment lights
+          this.ctx.fillStyle = idx % 2 === 0 ? 'rgba(251, 191, 36, 0.22)' : 'rgba(129, 140, 248, 0.2)';
+          for (let wy = by + 10; wy < height - 16; wy += 16) {
+            for (let wx = bx + 6; wx < bx + bw - 8; wx += 12) {
+              if ((wx + wy + idx) % 3 === 0) {
+                this.ctx.fillRect(wx, wy, 4, 6);
+              }
+            }
+          }
+        });
+
+        // Bokeh City Lights
+        const bokehList = [
+          { x: 0.18, y: 0.36, r: 24, c: 'rgba(245, 158, 11, 0.14)' },
+          { x: 0.82, y: 0.32, r: 28, c: 'rgba(99, 102, 241, 0.16)' },
+          { x: 0.74, y: 0.56, r: 18, c: 'rgba(251, 191, 36, 0.12)' }
+        ];
+        bokehList.forEach((b) => {
+          this.ctx.beginPath();
+          this.ctx.arc(b.x * width, b.y * height, b.r, 0, Math.PI * 2);
+          this.ctx.fillStyle = b.c;
+          this.ctx.fill();
+        });
+
+        // Falling Diagonal Rain Streaks
+        this.ctx.lineWidth = 1.2;
+        this.drops.forEach((d) => {
+          this.ctx.strokeStyle = `rgba(186, 230, 253, ${d.alpha})`;
+          this.ctx.beginPath();
+          this.ctx.moveTo(d.x, d.y);
+          this.ctx.lineTo(d.x - 3, d.y + d.len);
+          this.ctx.stroke();
+
+          d.y += d.speed;
+          d.x -= 0.85;
+          if (d.y > height) {
+            d.y = -d.len;
+            d.x = Math.random() * (width + 40);
+          }
+        });
+
+        requestAnimationFrame(() => this.loop());
+      }
+    }
+
+    /**
+     * ==========================================================================
+     * 4. GAME STATE & PERSISTENCE (LOCALSTORAGE)
+     * ==========================================================================
+     */
+    const SAVE_KEY = 'midnight_jazz_lounge_save_v1';
+
+    const DEFAULT_SAVE = {
+      cash: 0,
+      night: 1,
+      bestStreak: 0,
+      upgrades: {
+        topShelfDecanters: false,
+        crystalBarware: false,
+        saxResidency: false,
+        speedRail: false,
+        loungeExpansion: false
+      }
+    };
+
+    let save = loadSave();
+
+    const state = {
+      shiftOpen: false,
+      guestsServedThisNight: 0,
+      accuracySumThisNight: 0,
+      salesThisNight: 0,
+      tipsThisNight: 0,
+      streak: 0,
+      patron: null,
+      order: null, // { kind: 'classic' | 'vibe', recipe?, vibe? }
+      patience: 100,
+      patienceInterval: null,
+      bartenderPose: 'idle', // 'idle' | 'pouring' | 'shaking' | 'stirring' | 'serving'
+      busy: false,
+      recipeFilter: 'all',
+      recipeSearch: '',
+      drink: {
+        glass: 'rocks',
+        ice: false,
+        pours: [], // max 4 ingredient IDs
+        technique: 'unmixed', // 'unmixed' | 'stirred' | 'shaken'
+        garnish: 'none' // 'none' | 'orange' | 'cherry' | 'lime' | 'mint'
+      }
+    };
+
+    const audio = new MidnightJazzAudio();
+
+    function loadSave() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (!raw) return structuredClone(DEFAULT_SAVE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_SAVE),
+          ...parsed,
+          upgrades: { ...DEFAULT_SAVE.upgrades, ...(parsed.upgrades || {}) }
+        };
+      } catch {
+        return structuredClone(DEFAULT_SAVE);
+      }
+    }
+
+    function writeSave() {
+      try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify(save));
+      } catch {
+        // Safe fallback
+      }
+    }
+
+    function getPatronsPerNight() {
+      return save.upgrades.loungeExpansion ? 6 : 5;
+    }
+
+    /**
+     * ==========================================================================
+     * 5. EXPRESSIVE SVG RENDERERS: BACKBAR BOTTLES, BARTENDER, PATRON & GLASS
+     * ==========================================================================
+     */
+    function renderBackbarBottles() {
+      const container = document.getElementById('backbar-bottles-row');
+      container.innerHTML = '';
+
+      INGREDIENTS.forEach((ing) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = `backbar-bottle-${ing.id}`;
+        btn.title = `Pour ${ing.name}`;
+        btn.className = 'group flex flex-col items-center justify-end cursor-pointer focus:outline-none transition-transform hover:-translate-y-1';
+
+        let bottleSVG = '';
+        if (ing.bottleShape === 'square') {
+          bottleSVG = `
+            <svg viewBox="0 0 36 68" class="w-7 sm:w-8 h-12 sm:h-14 overflow-visible">
+              <rect x="14" y="2" width="8" height="8" rx="1.5" fill="${ing.capColor}"/>
+              <rect x="13" y="10" width="10" height="12" fill="rgba(255,255,255,0.22)"/>
+              <rect x="5" y="22" width="26" height="44" rx="4" fill="${ing.color}" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+              <rect x="8" y="34" width="20" height="16" rx="2" fill="#f8f4ea" opacity="0.92"/>
+              <line x1="11" y1="40" x2="25" y2="40" stroke="#1e293b" stroke-width="2"/>
+              <line x1="13" y1="45" x2="23" y2="45" stroke="#d97706" stroke-width="1.5"/>
+            </svg>`;
+        } else if (ing.bottleShape === 'tall') {
+          bottleSVG = `
+            <svg viewBox="0 0 36 68" class="w-7 sm:w-8 h-12 sm:h-14 overflow-visible">
+              <rect x="14" y="0" width="8" height="9" rx="1.5" fill="${ing.capColor}"/>
+              <rect x="14" y="9" width="8" height="13" fill="rgba(255,255,255,0.25)"/>
+              <path d="M8 22 C8 18, 28 18, 28 22 L28 64 Q28 66 25 66 L11 66 Q8 66 8 64 Z" fill="${ing.color}" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+              <rect x="10" y="34" width="16" height="18" rx="2" fill="#f8f4ea" opacity="0.92"/>
+              <circle cx="18" cy="43" r="4" fill="${ing.capColor}"/>
+            </svg>`;
+        } else if (ing.bottleShape === 'siphon') {
+          bottleSVG = `
+            <svg viewBox="0 0 36 68" class="w-7 sm:w-8 h-12 sm:h-14 overflow-visible">
+              <path d="M13 6 L23 6 L21 15 L15 15 Z" fill="#cbd5e1"/>
+              <path d="M21 8 L28 12" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round"/>
+              <rect x="7" y="16" width="22" height="50" rx="9" fill="${ing.color}" stroke="rgba(255,255,255,0.55)" stroke-width="1.5"/>
+              <line x1="12" y1="22" x2="12" y2="60" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+              <line x1="24" y1="22" x2="24" y2="60" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+            </svg>`;
+        } else {
+          bottleSVG = `
+            <svg viewBox="0 0 36 68" class="w-7 sm:w-8 h-12 sm:h-14 overflow-visible">
+              <rect x="14" y="3" width="8" height="8" rx="1.5" fill="${ing.capColor}"/>
+              <rect x="14" y="11" width="8" height="12" fill="rgba(255,255,255,0.22)"/>
+              <path d="M7 32 C7 22, 29 22, 29 32 L28 63 Q28 66 24 66 L12 66 Q8 66 8 63 Z" fill="${ing.color}" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+              <rect x="10" y="38" width="16" height="14" rx="2" fill="#f8f4ea" opacity="0.92"/>
+              <line x1="12" y1="45" x2="24" y2="45" stroke="#1e293b" stroke-width="2"/>
+            </svg>`;
+        }
+
+        btn.innerHTML = `
+          ${bottleSVG}
+          <span class="text-[8px] sm:text-[9px] font-mono text-amber-200/80 group-hover:text-amber-300 truncate max-w-full mt-0.5">
+            ${ing.shortName}
+          </span>
+        `;
+
+        btn.addEventListener('click', () => pourIngredient(ing.id));
+        container.appendChild(btn);
+      });
+    }
+
+    function triggerBottleGlint(ingredientId) {
+      const bottleEl = document.getElementById(`backbar-bottle-${ingredientId}`);
+      if (!bottleEl) return;
+      bottleEl.classList.remove('bottle-glint-active');
+      void bottleEl.offsetWidth;
+      bottleEl.classList.add('bottle-glint-active');
+    }
+
+    function renderBartenderSVG(pose = 'idle') {
+      const wrapper = document.getElementById('bartender-figure');
+      wrapper.className = `bartender-${pose} w-44 sm:w-52 h-36 sm:h-40 flex items-end justify-center`;
+
+      // Facial Expression based on pose
+      let eyesAndMouth = `
+        <circle cx="88" cy="54" r="3" fill="#0f172a"/>
+        <circle cx="112" cy="54" r="3" fill="#0f172a"/>
+        <path d="M92 67 Q100 72 108 67" stroke="#0f172a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      `;
+
+      if (pose === 'serving') {
+        eyesAndMouth = `
+          <path d="M84 54 Q88 50 92 54" stroke="#0f172a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path d="M108 54 Q112 50 116 54" stroke="#0f172a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path d="M90 66 Q100 76 110 66" stroke="#0f172a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        `;
+      } else if (pose === 'shaking') {
+        eyesAndMouth = `
+          <circle cx="88" cy="53" r="3.2" fill="#0f172a"/>
+          <circle cx="112" cy="53" r="3.2" fill="#0f172a"/>
+          <path d="M91 67 Q100 74 109 67 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+        `;
+      }
+
+      // Dynamic Arms & Bar Tools based on pose
+      let armsAndProps = '';
+      if (pose === 'pouring') {
+        armsAndProps = `
+          <!-- Left Arm Steady -->
+          <path d="M62 96 Q54 118 68 134" stroke="#f8fafc" stroke-width="13" fill="none" stroke-linecap="round"/>
+          <!-- Right Arm Extended Pouring Bottle -->
+          <path d="M138 96 Q158 104 166 94" stroke="#f8fafc" stroke-width="13" fill="none" stroke-linecap="round"/>
+          <g transform="translate(168, 86) rotate(48)">
+            <rect x="-7" y="-18" width="14" height="26" rx="3" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.5"/>
+            <rect x="-3" y="-26" width="6" height="8" fill="#cbd5e1"/>
+          </g>
+          <!-- Amber Pour Stream -->
+          <path d="M184 102 Q190 118 190 136" stroke="#fbbf24" stroke-width="3" fill="none" stroke-dasharray="4 2"/>
+        `;
+      } else if (pose === 'shaking') {
+        armsAndProps = `
+          <!-- Both Arms Raised Holding Metal Cocktail Shaker -->
+          <path d="M62 96 Q52 76 80 74" stroke="#f8fafc" stroke-width="13" fill="none" stroke-linecap="round"/>
+          <path d="M138 96 Q148 76 120 74" stroke="#f8fafc" stroke-width="13" fill="none" stroke-linecap="round"/>
+          <g transform="translate(100, 68) rotate(-22)">
+            <rect x="-11" y="-22" width="22" height="36" rx="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="-8" y="-29" width="16" height="7" rx="2" fill="#cbd5e1"/>
+            <rect x="-5" y="-34" width="10" height="5" rx="1.5" fill="#f59e0b"/>
+          </g>
+        `;
+      } else if (pose === 'stirring') {
+        armsAndProps = `
+          <!-- Left Hand Holding Mixing Glass, Right Hand Swirling Brass Barspoon -->
+          <path d="M62 96 Q58 118 76 132" stroke="#f8fafc" stroke-width="13" fill="none" stroke-linecap="round"/>
+          <path d="M138 96 Q150 112 138 122" stroke="#f8fafc" stroke-width="13" fill="none" stroke-linecap="round"/>
+          <line x1="138" y1="96" x2="132" y2="138" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="138" cy="95" r="3.5" fill="#f59e0b"/>
+        `;
+      } else if (pose === 'serving') {
+        armsAndProps = `
+          <!-- Welcoming Gesture Toward Finished Cocktail -->
+          <path d="M62 96 Q54 118 68 136" stroke="#f8fafc" stroke-width="13" fill="none" stroke-linecap="round"/>
+          <path d="M138 96 Q160 110 174 104" stroke="#f8fafc" stroke-width="13" fill="none" stroke-linecap="round"/>
+          <circle cx="176" cy="103" r="6.5" fill="#e0ac69"/>
+        `;
+      } else {
+        // Idle relaxed stance
+        armsAndProps = `
+          <path d="M62 96 Q52 118 66 138" stroke="#f8fafc" stroke-width="13" fill="none" stroke-linecap="round"/>
+          <path d="M138 96 Q148 118 134 138" stroke="#f8fafc" stroke-width="13" fill="none" stroke-linecap="round"/>
+        `;
+      }
+
+      wrapper.innerHTML = `
+        <svg viewBox="0 0 200 145" class="w-full h-full overflow-visible">
+          <!-- Rolled Shirt Sleeves & Torso -->
+          <path d="M52 145 C54 104, 72 90, 100 90 C128 90, 146 104, 148 145 Z" fill="#f8fafc"/>
+          <!-- Tailored Walnut/Charcoal Waistcoat Vest -->
+          <path d="M64 92 L100 112 L136 92 L140 145 L60 145 Z" fill="#231712" stroke="#f59e0b" stroke-width="1.5"/>
+          <!-- Brass Vest Buttons -->
+          <circle cx="100" cy="120" r="2.2" fill="#fbbf24"/>
+          <circle cx="100" cy="132" r="2.2" fill="#fbbf24"/>
+          <!-- Crisp Collar & Warm Gold/Burgundy Bow Tie -->
+          <polygon points="88,88 100,96 94,104" fill="#e2e8f0"/>
+          <polygon points="112,88 100,96 106,104" fill="#e2e8f0"/>
+          <polygon points="90,91 100,96 90,101" fill="#d97706"/>
+          <polygon points="110,91 100,96 110,101" fill="#d97706"/>
+          <circle cx="100" cy="96" r="3" fill="#fbbf24"/>
+          <!-- Neck -->
+          <rect x="92" y="75" width="16" height="16" rx="6" fill="#e0ac69"/>
+          <!-- Head & Styled Hair -->
+          <rect x="78" y="34" width="44" height="48" rx="20" fill="#e0ac69"/>
+          <path d="M76 50 C76 26, 124 26, 124 50 C122 38, 108 36, 100 38 C90 36, 78 38, 76 50 Z" fill="#1e293b"/>
+          <!-- Neat Bartender Mustache -->
+          <path d="M91 63 Q100 60 109 63" stroke="#1e293b" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          ${eyesAndMouth}
+          ${armsAndProps}
+        </svg>
+      `;
+    }
+
+    function setBartenderPose(pose, autoRevertMs = 0) {
+      state.bartenderPose = pose;
+      renderBartenderSVG(pose);
+      if (autoRevertMs > 0) {
+        setTimeout(() => {
+          if (state.bartenderPose === pose && !state.busy) {
+            state.bartenderPose = 'idle';
+            renderBartenderSVG('idle');
+          }
+        }, autoRevertMs);
+      }
+    }
+
+    function renderPatronAvatar(patron, expression = 'neutral') {
+      const box = document.getElementById('patron-avatar-svg');
+      const mouth =
+        expression === 'happy'
+          ? `<path d="M36 56 Q45 64 54 56" stroke="#0f172a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`
+          : expression === 'sad'
+          ? `<path d="M37 61 Q45 55 53 61" stroke="#0f172a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`
+          : `<path d="M38 58 Q45 60 52 58" stroke="#0f172a" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+
+      const glasses = patron.glasses
+        ? `<g stroke="#fbbf24" stroke-width="1.6" fill="rgba(255,255,255,0.12)">
+             <circle cx="36" cy="44" r="6.5"/><circle cx="54" cy="44" r="6.5"/><line x1="42.5" y1="44" x2="47.5" y2="44"/>
+           </g>`
+        : '';
+
+      const hat =
+        patron.hat === 'fedora'
+          ? `<ellipse cx="45" cy="26" rx="26" ry="4.5" fill="#1e293b"/>
+             <path d="M28 26 C30 13, 60 13, 62 26 Z" fill="#334155"/>
+             <rect x="29" y="22" width="32" height="3" fill="${patron.tie}"/>`
+          : patron.hat === 'beret'
+          ? `<path d="M25 27 C24 14, 64 12, 65 25 C55 29, 32 29, 25 27 Z" fill="#9f1239"/>`
+          : '';
+
+      box.innerHTML = `
+        <svg viewBox="0 0 90 90" class="w-full h-full">
+          <path d="M16 90 C18 70, 32 66, 45 66 C58 66, 72 70, 74 90 Z" fill="${patron.suit}"/>
+          <path d="M37 66 L45 78 L53 66" fill="${patron.tie}"/>
+          <rect x="39" y="57" width="12" height="12" rx="4" fill="${patron.skin}"/>
+          <circle cx="45" cy="40" r="20" fill="${patron.hair}"/>
+          <rect x="29" y="25" width="32" height="37" rx="15" fill="${patron.skin}"/>
+          <circle cx="36" cy="44" r="2.4" fill="#0f172a"/>
+          <circle cx="54" cy="44" r="2.4" fill="#0f172a"/>
+          ${glasses}
+          ${mouth}
+          ${hat}
+        </svg>
+      `;
+    }
+
+    function renderLiveCocktailGlass() {
+      const container = document.getElementById('live-glass-container');
+      const { glass, ice, pours, technique, garnish } = state.drink;
+      const total = pours.length;
+      const ratio = total / 4;
+      const pouredObjs = pours.map((id) => INGREDIENTS.find((i) => i.id === id));
+      const isBubbly = pouredObjs.some((i) => i && i.carbonated);
+      const isShaken = technique === 'shaken' && total > 0;
+
+      function blendColors(hexes) {
+        if (!hexes.length) return '#38bdf8';
+        let r = 0, g = 0, b = 0;
+        hexes.forEach((h) => {
+          const c = h.replace('#', '');
+          r += parseInt(c.slice(0, 2), 16);
+          g += parseInt(c.slice(2, 4), 16);
+          b += parseInt(c.slice(4, 6), 16);
+        });
+        return `rgb(${Math.round(r / hexes.length)}, ${Math.round(g / hexes.length)}, ${Math.round(b / hexes.length)})`;
+      }
+
+      // Garnish coordinates per glass rim
+      const rim = {
+        rocks: { x: 102, y: 46 },
+        coupe: { x: 110, y: 36 },
+        highball: { x: 96, y: 24 }
+      }[glass];
+
+      let garnishSVG = '';
+      if (garnish === 'orange') {
+        garnishSVG = `
+          <g transform="translate(${rim.x}, ${rim.y}) rotate(20)">
+            <path d="M-11 0 A11 11 0 1 1 11 0 Z" fill="#f97316" stroke="#fed7aa" stroke-width="1.8"/>
+            <path d="M-7 -1 A7 7 0 1 1 7 -1 Z" fill="#fdba74"/>
+          </g>`;
+      } else if (garnish === 'cherry') {
+        garnishSVG = `
+          <g transform="translate(${rim.x - 4}, ${rim.y - 2})">
+            <path d="M0 0 Q5 -12 12 -15" stroke="#86efac" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <circle cx="0" cy="3" r="6.5" fill="#e11d48"/>
+            <circle cx="-2" cy="1" r="1.8" fill="#fda4af"/>
+          </g>`;
+      } else if (garnish === 'lime') {
+        garnishSVG = `
+          <g transform="translate(${rim.x}, ${rim.y}) rotate(18)">
+            <path d="M-11 0 A11 11 0 1 1 11 0 Z" fill="#65a30d" stroke="#ecfccb" stroke-width="1.8"/>
+            <path d="M-7 -1 A7 7 0 1 1 7 -1 Z" fill="#bef264"/>
+          </g>`;
+      } else if (garnish === 'mint') {
+        garnishSVG = `
+          <g transform="translate(${rim.x - 5}, ${rim.y - 4})">
+            <ellipse cx="0" cy="-3" rx="6" ry="9.5" transform="rotate(-24)" fill="#22c55e" stroke="#bbf7d0" stroke-width="1.1"/>
+            <ellipse cx="7" cy="-2" rx="5.5" ry="9" transform="rotate(24)" fill="#16a34a" stroke="#bbf7d0" stroke-width="1.1"/>
+          </g>`;
+      }
+
+      let liquidSVG = '';
+      let iceSVG = '';
+      let bubblesSVG = '';
+
+      if (glass === 'rocks') {
+        const top = 48, bottom = 112, h = bottom - top;
+        const liqH = h * ratio;
+        const liqY = bottom - liqH;
+
+        if (total > 0) {
+          if (technique === 'unmixed') {
+            const unitH = h / 4;
+            pouredObjs.forEach((ing, i) => {
+              liquidSVG += `<rect x="38" y="${bottom - (i + 1) * unitH}" width="64" height="${unitH + 0.6}" fill="${ing.color}" opacity="0.92"/>`;
+            });
+          } else {
+            const col = blendColors(pouredObjs.map((i) => i.color));
+            liquidSVG += `<rect x="38" y="${liqY}" width="64" height="${liqH}" fill="${col}" opacity="0.93"/>`;
+          }
+          if (isShaken) {
+            liquidSVG += `<rect x="38" y="${liqY}" width="64" height="5" fill="rgba(255,255,255,0.65)"/>`;
+          }
+        }
+
+        if (ice) {
+          iceSVG = `
+            <rect x="46" y="82" width="19" height="19" rx="3" transform="rotate(-10 55 91)" fill="rgba(224,242,254,0.45)" stroke="rgba(255,255,255,0.75)" stroke-width="1.3"/>
+            <rect x="74" y="78" width="19" height="19" rx="3" transform="rotate(12 83 87)" fill="rgba(224,242,254,0.45)" stroke="rgba(255,255,255,0.75)" stroke-width="1.3"/>
+          `;
+        }
+
+        if (isBubbly && total > 0) {
+          bubblesSVG = `
+            <circle cx="54" cy="104" r="1.8" fill="#fff" class="bubble-rise"/>
+            <circle cx="72" cy="106" r="1.6" fill="#fff" class="bubble-rise" style="animation-delay:0.4s"/>
+            <circle cx="88" cy="100" r="2" fill="#fff" class="bubble-rise" style="animation-delay:0.8s"/>
+          `;
+        }
+
+        container.innerHTML = `
+          <svg viewBox="0 0 140 140" class="w-full h-full overflow-visible">
+            <defs><clipPath id="g-rocks"><rect x="38" y="46" width="64" height="66" rx="3"/></clipPath></defs>
+            <ellipse cx="70" cy="127" rx="44" ry="5" fill="rgba(245,158,11,0.22)" stroke="rgba(251,191,36,0.45)" stroke-width="1.2"/>
+            ${garnishSVG}
+            <g clip-path="url(#g-rocks)">${liquidSVG}${iceSVG}${bubblesSVG}</g>
+            <path d="M36 44 L36 115 Q36 122 43 122 L97 122 Q104 122 104 115 L104 44" fill="none" stroke="rgba(248,250,252,0.85)" stroke-width="2.6" stroke-linecap="round"/>
+            <rect x="37" y="112" width="66" height="9" rx="2" fill="rgba(248,250,252,0.2)"/>
+          </svg>`;
+      } else if (glass === 'coupe') {
+        const top = 38, bottom = 78, h = bottom - top;
+        const liqY = bottom - h * ratio;
+
+        if (total > 0) {
+          if (technique === 'unmixed') {
+            const unitH = h / 4;
+            pouredObjs.forEach((ing, i) => {
+              liquidSVG += `<rect x="26" y="${bottom - (i + 1) * unitH}" width="88" height="${unitH + 0.6}" fill="${ing.color}" opacity="0.92"/>`;
+            });
+          } else {
+            const col = blendColors(pouredObjs.map((i) => i.color));
+            liquidSVG += `<rect x="26" y="${liqY}" width="88" height="${bottom - liqY}" fill="${col}" opacity="0.93"/>`;
+          }
+          if (isShaken) {
+            liquidSVG += `<rect x="26" y="${liqY}" width="88" height="4.5" fill="rgba(255,255,255,0.68)"/>`;
+          }
+        }
+
+        if (ice) {
+          iceSVG = `
+            <rect x="54" y="54" width="14" height="14" rx="2.5" transform="rotate(-12 61 61)" fill="rgba(224,242,254,0.5)" stroke="#fff" stroke-width="1.2"/>
+            <rect x="72" y="56" width="14" height="14" rx="2.5" transform="rotate(14 79 63)" fill="rgba(224,242,254,0.5)" stroke="#fff" stroke-width="1.2"/>
+          `;
+        }
+
+        if (isBubbly && total > 0) {
+          bubblesSVG = `
+            <circle cx="62" cy="70" r="1.6" fill="#fff" class="bubble-rise"/>
+            <circle cx="78" cy="68" r="1.8" fill="#fff" class="bubble-rise" style="animation-delay:0.45s"/>
+          `;
+        }
+
+        container.innerHTML = `
+          <svg viewBox="0 0 140 140" class="w-full h-full overflow-visible">
+            <defs><clipPath id="g-coupe"><path d="M28 36 C28 65, 48 78, 70 78 C92 78, 112 65, 112 36 Z"/></clipPath></defs>
+            <ellipse cx="70" cy="127" rx="38" ry="4.5" fill="rgba(245,158,11,0.22)" stroke="rgba(251,191,36,0.45)" stroke-width="1.2"/>
+            ${garnishSVG}
+            <g clip-path="url(#g-coupe)">${liquidSVG}${iceSVG}${bubblesSVG}</g>
+            <path d="M28 36 C28 65, 48 78, 70 78 C92 78, 112 65, 112 36" fill="none" stroke="rgba(248,250,252,0.85)" stroke-width="2.6" stroke-linecap="round"/>
+            <line x1="70" y1="78" x2="70" y2="122" stroke="rgba(248,250,252,0.85)" stroke-width="3"/>
+            <ellipse cx="70" cy="123" rx="24" ry="4" fill="rgba(248,250,252,0.25)" stroke="rgba(248,250,252,0.85)" stroke-width="2"/>
+          </svg>`;
+      } else {
+        // Highball Glass
+        const top = 26, bottom = 116, h = bottom - top;
+        const liqH = h * ratio;
+        const liqY = bottom - liqH;
+
+        if (total > 0) {
+          if (technique === 'unmixed') {
+            const unitH = h / 4;
+            pouredObjs.forEach((ing, i) => {
+              liquidSVG += `<rect x="44" y="${bottom - (i + 1) * unitH}" width="52" height="${unitH + 0.6}" fill="${ing.color}" opacity="0.92"/>`;
+            });
+          } else {
+            const col = blendColors(pouredObjs.map((i) => i.color));
+            liquidSVG += `<rect x="44" y="${liqY}" width="52" height="${liqH}" fill="${col}" opacity="0.93"/>`;
+          }
+          if (isShaken) {
+            liquidSVG += `<rect x="44" y="${liqY}" width="52" height="5" fill="rgba(255,255,255,0.68)"/>`;
+          }
+        }
+
+        if (ice) {
+          iceSVG = `
+            <rect x="49" y="88" width="17" height="17" rx="3" transform="rotate(-8 57 96)" fill="rgba(224,242,254,0.45)" stroke="#fff" stroke-width="1.2"/>
+            <rect x="71" y="75" width="17" height="17" rx="3" transform="rotate(10 79 83)" fill="rgba(224,242,254,0.45)" stroke="#fff" stroke-width="1.2"/>
+            <rect x="52" y="58" width="16" height="16" rx="3" transform="rotate(12 60 66)" fill="rgba(224,242,254,0.45)" stroke="#fff" stroke-width="1.2"/>
+          `;
+        }
+
+        if (isBubbly && total > 0) {
+          bubblesSVG = `
+            <circle cx="56" cy="108" r="1.8" fill="#fff" class="bubble-rise"/>
+            <circle cx="76" cy="102" r="1.6" fill="#fff" class="bubble-rise" style="animation-delay:0.35s"/>
+            <circle cx="66" cy="92" r="2" fill="#fff" class="bubble-rise" style="animation-delay:0.7s"/>
+          `;
+        }
+
+        container.innerHTML = `
+          <svg viewBox="0 0 140 140" class="w-full h-full overflow-visible">
+            <defs><clipPath id="g-highball"><rect x="44" y="24" width="52" height="92" rx="3"/></clipPath></defs>
+            <ellipse cx="70" cy="128" rx="40" ry="4.5" fill="rgba(245,158,11,0.22)" stroke="rgba(251,191,36,0.45)" stroke-width="1.2"/>
+            ${garnishSVG}
+            <g clip-path="url(#g-highball)">${liquidSVG}${iceSVG}${bubblesSVG}</g>
+            <path d="M42 22 L42 118 Q42 124 48 124 L92 124 Q98 124 98 118 L98 22" fill="none" stroke="rgba(248,250,252,0.85)" stroke-width="2.6" stroke-linecap="round"/>
+            <rect x="43" y="116" width="54" height="7" rx="2" fill="rgba(248,250,252,0.2)"/>
+          </svg>`;
+      }
+    }
+
+    /**
+     * ==========================================================================
+     * 6. CONSOLE UI UPDATES & WORKSTATION INTERACTIONS
+     * ==========================================================================
+     */
+    function computeCurrentDrinkTags() {
+      const tagSet = new Set();
+      state.drink.pours.forEach((id) => {
+        const ing = INGREDIENTS.find((i) => i.id === id);
+        if (ing) ing.tags.forEach((t) => tagSet.add(t));
+      });
+      if (
+        state.drink.pours.length > 0 &&
+        (state.drink.ice || state.drink.technique === 'shaken' || state.drink.technique === 'stirred')
+      ) {
+        tagSet.add('Chilled');
+      }
+      return tagSet;
+    }
+
+    function renderIngredientCards() {
+      const grid = document.getElementById('ingredient-cards-grid');
+      grid.innerHTML = '';
+
+      INGREDIENTS.forEach((ing) => {
+        const count = state.drink.pours.filter((id) => id === ing.id).length;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className =
+          'tactile-btn p-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 border border-slate-700/90 hover:border-amber-400/60 text-left flex flex-col justify-between relative';
+
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-1.5 w-full">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="w-3 h-3 rounded-full shrink-0 border border-white/40 shadow-sm" style="background-color:${ing.color}"></span>
+              <span class="text-xs font-bold text-slate-100 truncate">${ing.name}</span>
+            </div>
+            ${
+              count > 0
+                ? `<span class="font-mono text-[10px] font-extrabold px-1.5 py-0.2 rounded bg-amber-400 text-navy-950 shrink-0">${count}x</span>`
+                : ''
+            }
+          </div>
+          <div class="flex flex-wrap gap-1 mt-1.5">
+            ${ing.tags
+              .map(
+                (t) =>
+                  `<span class="text-[9px] uppercase tracking-wider px-1.5 py-0.2 rounded bg-navy-850 text-slate-400 font-semibold border border-slate-800">${t}</span>`
+              )
+              .join('')}
+          </div>
+        `;
+
+        btn.addEventListener('click', () => pourIngredient(ing.id));
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateWorkstationUI() {
+      const { glass, ice, pours, technique, garnish } = state.drink;
+
+      // 1. Glass Cards
+      document.querySelectorAll('.glass-card').forEach((btn) => {
+        const active = btn.getAttribute('data-glass') === glass;
+        btn.className = active
+          ? 'glass-card tactile-btn py-2 px-2.5 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 bg-amber-500/20 border-amber-400 text-amber-200'
+          : 'glass-card tactile-btn py-2 px-2.5 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 bg-navy-900 border-slate-700 text-slate-300 hover:border-amber-400/50';
+      });
+
+      // 2. Garnish Pills
+      document.querySelectorAll('.garnish-pill').forEach((btn) => {
+        const active = btn.getAttribute('data-garnish') === garnish;
+        btn.className = active
+          ? 'garnish-pill tactile-btn py-1.5 px-1 rounded-xl border text-[11px] font-bold text-center bg-amber-500/20 border-amber-400 text-amber-200'
+          : 'garnish-pill tactile-btn py-1.5 px-1 rounded-xl border text-[11px] font-semibold text-center bg-navy-900 border-slate-700 text-slate-300 hover:border-amber-400/50';
+      });
+
+      // 3. Ice Toggle
+      const iceBtn = document.getElementById('btn-toggle-ice');
+      document.getElementById('label-toggle-ice').textContent = ice ? 'Ice Added' : 'Add Ice';
+      iceBtn.className = ice
+        ? 'tactile-btn py-2.5 px-2 rounded-xl bg-sky-500/25 border border-sky-400 text-sky-200 font-bold text-xs flex items-center justify-center gap-1.5'
+        : 'tactile-btn py-2.5 px-2 rounded-xl bg-navy-900 hover:border-sky-400/60 border border-slate-700 text-slate-200 font-bold text-xs flex items-center justify-center gap-1.5';
+
+      // 4. Ticket Capacity Gauge & Current Tags
+      document.getElementById('ticket-pour-count').textContent = `${pours.length} / 4 pours`;
+      const pips = document.getElementById('ticket-pips').children;
+      for (let i = 0; i < 4; i++) {
+        pips[i].className =
+          i < pours.length
+            ? 'w-2.5 h-2.5 rounded-sm bg-amber-500 border border-amber-700'
+            : 'w-2.5 h-2.5 rounded-sm bg-slate-300';
+      }
+
+      const currentTags = computeCurrentDrinkTags();
+      const tagsContainer = document.getElementById('ticket-current-tags');
+      tagsContainer.innerHTML =
+        currentTags.size === 0
+          ? `<span class="text-[10px] font-mono text-slate-400">No flavor tags yet</span>`
+          : Array.from(currentTags)
+              .map(
+                (tag) =>
+                  `<span class="px-1.5 py-0.5 rounded bg-slate-900 text-amber-300 font-mono text-[10px] font-bold">${tag}</span>`
+              )
+              .join('');
+
+      // 5. Left Counter Live Glass Labels
+      const glassNames = { rocks: 'Rocks Glass', coupe: 'Coupe Glass', highball: 'Highball Glass' };
+      const garnishNames = {
+        none: 'No Garnish',
+        orange: '🍊 Orange Twist',
+        cherry: '🍒 Cherry',
+        lime: '🍋 Lime Wheel',
+        mint: '🌿 Mint Sprig'
+      };
+      const prepLabels = { unmixed: 'Unmixed', stirred: '🥄 Stirred', shaken: '🍸 Shaken' };
+
+      document.getElementById('glass-stage-type').textContent = glassNames[glass];
+      document.getElementById('glass-stage-prep').textContent = prepLabels[technique];
+      document.getElementById('glass-stage-ice').textContent = ice ? '🧊 Chilled Ice' : 'No Ice';
+      document.getElementById('glass-stage-garnish').textContent = garnishNames[garnish];
+
+      // 6. Serve Button State
+      document.getElementById('btn-serve-drink').disabled =
+        !state.shiftOpen || pours.length === 0 || state.busy;
+
+      renderIngredientCards();
+      renderLiveCocktailGlass();
+    }
+
+    function pourIngredient(ingredientId) {
+      if (state.busy) return;
+      if (state.drink.pours.length >= 4) {
+        showToast('Glass Full (4 / 4 Pours)', 'Dump drink if you wish to start a new pour.', 'MAX', false);
+        return;
+      }
+
+      state.drink.pours.push(ingredientId);
+      audio.playPour();
+      triggerBottleGlint(ingredientId);
+      setBartenderPose('pouring', 550);
+      updateWorkstationUI();
+    }
+
+    function performTechnique(tech) {
+      if (state.busy) return;
+      if (state.drink.pours.length === 0) {
+        showToast('Empty Glass', 'Pour ingredients before stirring or shaking!', '0 / 4', false);
+        return;
+      }
+
+      state.busy = true;
+      updateWorkstationUI();
+
+      const glassBox = document.getElementById('live-glass-container');
+      const fastMode = save.upgrades.speedRail;
+      const duration = fastMode ? 420 : 760;
+
+      if (tech === 'shaken') {
+        glassBox.classList.add('glass-anim-shake');
+        setBartenderPose('shaking');
+        audio.playShaker(fastMode);
+      } else {
+        glassBox.classList.add('glass-anim-stir');
+        setBartenderPose('stirring');
+        audio.playStirChime(fastMode);
+      }
+
+      setTimeout(() => {
+        glassBox.classList.remove('glass-anim-shake', 'glass-anim-stir');
+        state.drink.technique = tech;
+        state.busy = false;
+        setBartenderPose('idle');
+        updateWorkstationUI();
+      }, duration);
+    }
+
+    function clearCurrentDrink(playSfx = false) {
+      if (playSfx) audio.playDumpDrain();
+      state.drink = {
+        glass: 'rocks',
+        ice: false,
+        pours: [],
+        technique: 'unmixed',
+        garnish: 'none'
+      };
+      setBartenderPose('idle');
+      updateWorkstationUI();
+    }
+
+    /**
+     * ==========================================================================
+     * 7. SHIFT PROGRESSION, PATRON SPAWNING & DRINK EVALUATION
+     * ==========================================================================
+     */
+    function updateHUD() {
+      const target = getPatronsPerNight();
+      document.getElementById('hud-night').textContent = save.night;
+      document.getElementById('hud-served').textContent = state.guestsServedThisNight;
+      document.getElementById('hud-target').textContent = target;
+      document.getElementById('hud-cash').textContent = save.cash;
+      document.getElementById('hud-streak').textContent = state.streak;
+
+      // Upgrade affordability indicator dot
+      const anyAffordable = BAR_UPGRADES.some((u) => !save.upgrades[u.id] && save.cash >= u.cost);
+      document.getElementById('upgrade-ready-dot').classList.toggle('hidden', !anyAffordable);
+
+      // Speed Rail tag
+      document.getElementById('speed-rail-badge').classList.toggle('hidden', !save.upgrades.speedRail);
+
+      // Saxophonist Residency status
+      document.getElementById('lounge-band-status').textContent = save.upgrades.saxResidency
+        ? '🎷 Quartet + Sax Residency'
+        : '🎹 Midnight Jazz Quartet';
+    }
+
+    function startShift() {
+      audio.ensureContext();
+      if (audio.bgmOn && !audio.isLoopRunning) {
+        audio.startJazzLoop();
+      }
+
+      state.shiftOpen = true;
+      state.guestsServedThisNight = 0;
+      state.accuracySumThisNight = 0;
+      state.salesThisNight = 0;
+      state.tipsThisNight = 0;
+
+      document.getElementById('patron-welcome-box').classList.add('hidden');
+      document.getElementById('patron-active-box').classList.remove('hidden');
+
+      updateHUD();
+      seatNextPatron();
+    }
+
+    function seatNextPatron() {
+      const targetCount = getPatronsPerNight();
+      if (state.guestsServedThisNight >= targetCount) {
+        completeShift();
+        return;
+      }
+
+      clearCurrentDrink(false);
+
+      // Pick next patron without immediate repetition
+      const pool = PATRONS.filter((p) => !state.patron || p.id !== state.patron.id);
+      const patron = pool[Math.floor(Math.random() * pool.length)];
+      state.patron = patron;
+
+      // Available recipes (include Signature Specials if Lounge Expansion unlocked)
+      const menu = RECIPES.filter((r) => !r.signature || save.upgrades.loungeExpansion);
+      const useVibeOrder = save.night >= 2 && Math.random() < 0.45;
+
+      if (useVibeOrder) {
+        const vibe = VIBE_REQUESTS[Math.floor(Math.random() * VIBE_REQUESTS.length)];
+        state.order = { kind: 'vibe', vibe };
+
+        document.getElementById('order-kind-pill').textContent = '✨ Vibe Request';
+        document.getElementById('order-kind-pill').className =
+          'px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-indigo-500/25 text-indigo-200 border border-indigo-400/40';
+        document.getElementById('patron-speech-text').textContent = vibe.dialogue;
+
+        document.getElementById('ticket-order-title').textContent = vibe.title;
+        document.getElementById('ticket-hints').innerHTML = vibe.hints
+          .map((h) => `<span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-900 font-bold">${h}</span>`)
+          .join('');
+      } else {
+        const recipe = menu[Math.floor(Math.random() * menu.length)];
+        state.order = { kind: 'classic', recipe };
+
+        const prepPhrase = recipe.technique === 'shaken' ? 'shaken cold' : 'stirred smooth';
+        const quotes = [
+          `"Evening, bartender. Pour me a classic ${recipe.name}, ${prepPhrase}."`,
+          `"${patron.name} here—I'd love a ${recipe.name} tonight, just like in the recipe book."`,
+          `"Rainy night calls for a proper ${recipe.name}. Make it ${prepPhrase}, please."`
+        ];
+        document.getElementById('order-kind-pill').textContent = recipe.signature ? '🌟 Signature' : '🍸 Classic';
+        document.getElementById('order-kind-pill').className =
+          'px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-amber-500/20 text-amber-300 border border-amber-500/30';
+        document.getElementById('patron-speech-text').textContent =
+          quotes[Math.floor(Math.random() * quotes.length)];
+
+        document.getElementById('ticket-order-title').textContent = `Order: ${recipe.name}`;
+        document.getElementById('ticket-hints').innerHTML = `
+          <span class="px-1.5 py-0.5 rounded bg-amber-200/80 text-amber-950 font-bold capitalize">${recipe.glass}</span>
+          <span class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-800 font-semibold">${recipe.ice ? 'With Ice' : 'No Ice'}</span>
+          <span class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-800 font-semibold capitalize">${recipe.technique}</span>
+        `;
+      }
+
+      document.getElementById('patron-name-tag').textContent = patron.name;
+      document.getElementById('patron-role-tag').textContent = patron.role;
+      renderPatronAvatar(patron, 'neutral');
+      updatePatienceVisuals(100);
+
+      const animWrap = document.getElementById('patron-anim-wrapper');
+      animWrap.classList.remove('patron-enter');
+      void animWrap.offsetWidth;
+      animWrap.classList.add('patron-enter');
+
+      beginPatienceCountdown();
+      updateWorkstationUI();
+    }
+
+    function updatePatienceVisuals(val) {
+      const bar = document.getElementById('patience-fill');
+      const emoji = document.getElementById('patron-mood-emoji');
+      bar.style.width = `${Math.max(0, val)}%`;
+
+      if (val > 60) {
+        bar.className = 'h-full bg-emerald-400 transition-all duration-300';
+        emoji.textContent = '😊';
+      } else if (val > 30) {
+        bar.className = 'h-full bg-amber-400 transition-all duration-300';
+        emoji.textContent = '🙂';
+      } else {
+        bar.className = 'h-full bg-rose-500 transition-all duration-300';
+        emoji.textContent = '⏳';
+      }
+    }
+
+    function beginPatienceCountdown() {
+      clearInterval(state.patienceInterval);
+      state.patience = 100;
+      // Live Saxophonist Residency grants +20% patron patience (slower decay)
+      const decay = save.upgrades.saxResidency ? 0.52 : 0.65;
+
+      state.patienceInterval = setInterval(() => {
+        if (!state.shiftOpen) {
+          clearInterval(state.patienceInterval);
+          return;
+        }
+        state.patience = Math.max(10, state.patience - decay);
+        updatePatienceVisuals(state.patience);
+      }, 350);
+    }
+
+    function serveCocktail() {
+      if (!state.shiftOpen || state.drink.pours.length === 0 || state.busy) return;
+      clearInterval(state.patienceInterval);
+
+      const { glass, ice, pours, technique, garnish } = state.drink;
+      const counts = {};
+      pours.forEach((id) => {
+        counts[id] = (counts[id] || 0) + 1;
+      });
+      const tags = computeCurrentDrinkTags();
+
+      let accuracy = 0;
+      let basePrice = 24;
+      let reactionQuote = '';
+
+      if (state.order.kind === 'classic') {
+        const target = state.order.recipe;
+        basePrice = target.basePrice;
+
+        // 1. Ingredient proportions (60 pts max, 15 pts per matching pour)
+        let ingPoints = 0;
+        Object.entries(target.ingredients).forEach(([ingId, reqQty]) => {
+          const gotQty = counts[ingId] || 0;
+          ingPoints += Math.min(reqQty, gotQty) * 15;
+        });
+        Object.entries(counts).forEach(([ingId, gotQty]) => {
+          const reqQty = target.ingredients[ingId] || 0;
+          if (gotQty > reqQty) {
+            ingPoints -= (gotQty - reqQty) * 10;
+          }
+        });
+        ingPoints = Math.max(0, ingPoints);
+
+        // 2. Glass (15), Ice (10), Technique (10), Garnish (5)
+        const gPts = glass === target.glass ? 15 : 0;
+        const iPts = ice === target.ice ? 10 : 0;
+        const tPts = technique === target.technique ? 10 : 0;
+        const garPts = garnish === target.garnish ? 5 : 0;
+
+        accuracy = Math.round(ingPoints + gPts + iPts + tPts + garPts);
+
+        if (accuracy >= 95) {
+          reactionQuote = `"Sublime! That ${target.name} is balanced to absolute perfection."`;
+        } else if (accuracy >= 75) {
+          reactionQuote = `"Very tasty pour—just a hair off the house spec, but it hits the spot."`;
+        } else {
+          reactionQuote = `"Hmm... this doesn't quite taste like a ${target.name}, friend."`;
+        }
+      } else {
+        // Vibe Order evaluation
+        const vibe = state.order.vibe;
+        basePrice = vibe.basePrice;
+        const checks = vibe.evaluate({
+          glass,
+          ice,
+          technique,
+          garnish,
+          counts,
+          tags,
+          totalPours: pours.length
+        });
+        const passed = checks.filter((c) => c.ok).length;
+        accuracy = Math.round((passed / checks.length) * 100);
+
+        const missed = checks.find((c) => !c.ok);
+        if (accuracy === 100) {
+          reactionQuote = `"Spot on! You captured the exact midnight vibe I was craving."`;
+        } else if (accuracy >= 70) {
+          reactionQuote = `"Close to what I imagined—only missed: ${missed.label.toLowerCase()}."`;
+        } else {
+          reactionQuote = `"Not quite the mood I asked for—I needed: ${missed.label.toLowerCase()}."`;
+        }
+      }
+
+      // Apply Upgrades & Calculate Payout + Tips
+      if (save.upgrades.topShelfDecanters) {
+        basePrice = Math.round(basePrice * 1.25);
+      }
+
+      const isGreat = accuracy >= 75;
+      if (isGreat) {
+        state.streak += 1;
+        if (state.streak > save.bestStreak) save.bestStreak = state.streak;
+      } else {
+        state.streak = 0;
+      }
+
+      const saleEarned = Math.max(6, Math.round(basePrice * (accuracy / 100)));
+      let tipsEarned = 0;
+
+      if (accuracy >= 60) {
+        const patienceTip = Math.round((state.patience / 100) * 6);
+        const accuracyTip = Math.round((accuracy / 100) * 8);
+        const streakBonus = save.upgrades.speedRail ? state.streak * 8 : state.streak * 2;
+        let rawTip = patienceTip + accuracyTip + streakBonus;
+        if (save.upgrades.crystalBarware) {
+          rawTip = Math.round(rawTip * 1.3);
+        }
+        tipsEarned = rawTip;
+      }
+
+      save.cash += saleEarned + tipsEarned;
+      state.guestsServedThisNight += 1;
+      state.accuracySumThisNight += accuracy;
+      state.salesThisNight += saleEarned;
+      state.tipsThisNight += tipsEarned;
+
+      writeSave();
+      updateHUD();
+
+      // Bartender & Patron Celebration
+      setBartenderPose('serving', 1200);
+      renderPatronAvatar(state.patron, isGreat ? 'happy' : 'sad');
+      document.getElementById('patron-speech-text').textContent = reactionQuote;
+      audio.playCashRegisterBell(isGreat);
+
+      showToast(
+        isGreat ? 'Guest Delighted!' : 'Mixed Reaction',
+        `+$${saleEarned} Drink • +$${tipsEarned} Tip`,
+        `${accuracy}%`,
+        isGreat
+      );
+
+      state.busy = true;
+      updateWorkstationUI();
+
+      setTimeout(() => {
+        state.busy = false;
+        seatNextPatron();
+      }, 1500);
+    }
+
+    function completeShift() {
+      state.shiftOpen = false;
+      clearInterval(state.patienceInterval);
+
+      const finishedNight = save.night;
+      const avgAcc = Math.round(state.accuracySumThisNight / Math.max(1, state.guestsServedThisNight));
+      save.night += 1;
+      writeSave();
+      updateHUD();
+
+      document.getElementById('rcpt-night').textContent = finishedNight;
+      document.getElementById('rcpt-guests').textContent = state.guestsServedThisNight;
+      document.getElementById('rcpt-accuracy').textContent = avgAcc;
+      document.getElementById('rcpt-sales').textContent = state.salesThisNight;
+      document.getElementById('rcpt-tips').textContent = state.tipsThisNight;
+      document.getElementById('rcpt-total').textContent = state.salesThisNight + state.tipsThisNight;
+
+      document.getElementById('rcpt-forecast').textContent =
+        finishedNight === 1
+          ? 'Night 2 introduces Custom Vibe Requests where guests describe their flavor mood!'
+          : `Night ${save.night} brings eager jazz fans—visit Bar Upgrades to invest your $${save.cash}!`;
+
+      document.getElementById('btn-start-shift-label').textContent = `Open Lounge & Start Night ${save.night}`;
+      document.getElementById('patron-active-box').classList.add('hidden');
+      document.getElementById('patron-welcome-box').classList.remove('hidden');
+      document.getElementById('ticket-order-title').textContent = `Ready for Night ${save.night}`;
+      document.getElementById('ticket-hints').innerHTML = `<span>Click "Open Lounge &amp; Start Night ${save.night}" to seat your next guest.</span>`;
+
+      openModal('modal-receipt');
+    }
+
+    /**
+     * ==========================================================================
+     * 8. MODALS: RECIPE BOOK (WITH SEARCH & FILTER), UPGRADES SHOP & TOASTS
+     * ==========================================================================
+     */
+    let toastTimer = null;
+    function showToast(title, detail, badge, positive = true) {
+      const banner = document.getElementById('toast-banner');
+      const card = document.getElementById('toast-card');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-detail').textContent = detail;
+      const badgeEl = document.getElementById('toast-badge');
+      badgeEl.textContent = badge;
+
+      badgeEl.className = positive
+        ? 'font-mono font-extrabold text-lg text-emerald-400 shrink-0'
+        : 'font-mono font-extrabold text-lg text-rose-400 shrink-0';
+      card.className = positive
+        ? 'rounded-2xl bg-navy-950/95 border border-emerald-400/60 px-4 py-3 shadow-2xl backdrop-blur-md flex items-center justify-between gap-3'
+        : 'rounded-2xl bg-navy-950/95 border border-rose-400/60 px-4 py-3 shadow-2xl backdrop-blur-md flex items-center justify-between gap-3';
+
+      banner.classList.remove('opacity-0', '-translate-y-3');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('opacity-0', '-translate-y-3');
+      }, 2400);
+    }
+
+    function renderRecipeBook() {
+      const list = document.getElementById('recipe-cards-list');
+      list.innerHTML = '';
+
+      const query = state.recipeSearch.trim().toLowerCase();
+      const filter = state.recipeFilter;
+
+      const garnishLabels = {
+        none: 'No Garnish',
+        orange: '🍊 Orange Twist',
+        cherry: '🍒 Cherry',
+        lime: '🍋 Lime Wheel',
+        mint: '🌿 Mint Sprig'
+      };
+
+      const filtered = RECIPES.filter((rec) => {
+        if (rec.signature && !save.upgrades.loungeExpansion) return false;
+        if (filter !== 'all') {
+          if (['rocks', 'coupe', 'highball'].includes(filter) && rec.glass !== filter) return false;
+          if (['stirred', 'shaken'].includes(filter) && rec.technique !== filter) return false;
+        }
+        if (query) {
+          const ingNames = Object.keys(rec.ingredients)
+            .map((id) => INGREDIENTS.find((i) => i.id === id)?.name.toLowerCase() || '')
+            .join(' ');
+          const haystack = `${rec.name.toLowerCase()} ${rec.tags.join(' ').toLowerCase()} ${ingNames}`;
+          if (!haystack.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-slate-400">No cocktails match your search or filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((rec) => {
+        const ingBadges = Object.entries(rec.ingredients)
+          .map(([id, qty]) => {
+            const ing = INGREDIENTS.find((i) => i.id === id);
+            return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-navy-850 border border-slate-700 text-xs text-slate-200 font-semibold">
+              <span class="w-2 h-2 rounded-full" style="background-color:${ing.color}"></span>
+              ${qty}x ${ing.name}
+            </span>`;
+          })
+          .join('');
+
+        const card = document.createElement('div');
+        card.className =
+          'rounded-2xl bg-navy-950/90 border border-amber-500/25 hover:border-amber-400/60 p-4 flex flex-col justify-between transition-colors';
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h3 class="font-display font-bold text-lg text-amber-200">
+                ${rec.signature ? '🌟 ' : ''}${rec.name}
+              </h3>
+              <span class="font-mono text-xs font-bold text-emerald-300 bg-emerald-950/70 px-2 py-0.5 rounded border border-emerald-500/30">
+                $${rec.basePrice}
+              </span>
+            </div>
+            <p class="text-xs text-slate-400 mb-2.5 leading-relaxed">${rec.desc}</p>
+            <div class="flex flex-wrap gap-1.5 mb-3">${ingBadges}</div>
+          </div>
+
+          <div class="pt-2.5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-300">
+            <span class="capitalize">Glass: <strong class="text-amber-200">${rec.glass}</strong></span>
+            <span>${rec.ice ? '🧊 Ice' : '🚫 No Ice'}</span>
+            <span class="capitalize">${rec.technique === 'shaken' ? '🍸 Shaken' : '🥄 Stirred'}</span>
+            <span>${garnishLabels[rec.garnish]}</span>
+          </div>
+        `;
+
+        list.appendChild(card);
+      });
+    }
+
+    function renderUpgradesShop() {
+      document.getElementById('shop-balance').textContent = save.cash;
+      const container = document.getElementById('upgrades-list-container');
+      container.innerHTML = '';
+
+      BAR_UPGRADES.forEach((upg) => {
+        const owned = !!save.upgrades[upg.id];
+        const affordable = save.cash >= upg.cost;
+
+        const card = document.createElement('div');
+        card.className = owned
+          ? 'rounded-2xl bg-emerald-950/25 border border-emerald-500/40 p-4 flex flex-col justify-between'
+          : 'rounded-2xl bg-navy-950/90 border border-slate-700/80 p-4 flex flex-col justify-between';
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="w-10 h-10 rounded-xl bg-navy-850 border border-slate-700 flex items-center justify-center text-xl">
+                ${upg.icon}
+              </div>
+              ${
+                owned
+                  ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">✓ Purchased</span>`
+                  : `<span class="font-mono font-bold text-sm text-amber-300">$${upg.cost}</span>`
+              }
+            </div>
+            <h3 class="font-display font-bold text-base text-white mb-1">${upg.name}</h3>
+            <p class="text-xs text-slate-300 leading-relaxed mb-4">${upg.desc}</p>
+          </div>
+          ${
+            owned
+              ? `<button type="button" disabled class="w-full py-2.5 rounded-xl bg-slate-800/70 text-emerald-400 font-bold text-xs cursor-default">Installed in Lounge</button>`
+              : `<button type="button" data-purchase-id="${upg.id}" ${!affordable ? 'disabled' : ''}
+                   class="tactile-btn w-full py-2.5 rounded-xl font-bold text-xs ${
+                     affordable
+                       ? 'bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-navy-950 shadow-lg'
+                       : 'bg-slate-800 text-slate-500 cursor-not-allowed'
+                   }">
+                   ${affordable ? `Purchase Upgrade ($${upg.cost})` : `Need $${upg.cost - save.cash} More`}
+                 </button>`
+          }
+        `;
+
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll('[data-purchase-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-purchase-id');
+          const upg = BAR_UPGRADES.find((u) => u.id === id);
+          if (!upg || save.upgrades[id] || save.cash < upg.cost) return;
+
+          save.cash -= upg.cost;
+          save.upgrades[id] = true;
+          writeSave();
+          audio.playCashRegisterBell(true);
+
+          if (id === 'saxResidency') {
+            audio.toggleSax(true);
+            document.getElementById('btn-audio-sax').textContent = '🎷 Sax Solo: ON';
+            document.getElementById('btn-audio-sax').className =
+              'tactile-btn px-2.5 py-1 rounded-md bg-amber-500/20 border border-amber-400/40 text-amber-200 font-bold';
+          }
+
+          updateHUD();
+          renderUpgradesShop();
+          showToast('Upgrade Unlocked!', upg.name, 'Installed', true);
+        });
+      });
+    }
+
+    function openModal(id) {
+      if (id === 'modal-recipes') renderRecipeBook();
+      if (id === 'modal-upgrades') renderUpgradesShop();
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    /**
+     * ==========================================================================
+     * 9. INITIALIZATION & EVENT LISTENERS
+     * ==========================================================================
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      new LoungeWindowCanvas('rain-canvas');
+      renderBackbarBottles();
+      renderBartenderSVG('idle');
+
+      // Auto-sync Sax Solo toggle if residency was previously purchased
+      if (save.upgrades.saxResidency) {
+        audio.saxOn = true;
+        const saxBtn = document.getElementById('btn-audio-sax');
+        saxBtn.textContent = '🎷 Sax Solo: ON';
+        saxBtn.className =
+          'tactile-btn px-2.5 py-1 rounded-md bg-amber-500/20 border border-amber-400/40 text-amber-200 font-bold';
+      }
+
+      document.getElementById('btn-start-shift-label').textContent = `Open Lounge & Start Night ${save.night}`;
+      updateHUD();
+      updateWorkstationUI();
+
+      // Start Night Shift
+      document.getElementById('btn-start-shift').addEventListener('click', startShift);
+
+      // Glassware Buttons
+      document.querySelectorAll('.glass-card').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (state.busy) return;
+          state.drink.glass = btn.getAttribute('data-glass');
+          audio.playGarnishSnap();
+          updateWorkstationUI();
+        });
+      });
+
+      // Ice Toggle
+      document.getElementById('btn-toggle-ice').addEventListener('click', () => {
+        if (state.busy) return;
+        state.drink.ice = !state.drink.ice;
+        if (state.drink.ice) audio.playIceClink();
+        updateWorkstationUI();
+      });
+
+      // Stir & Shake Technique
+      document.getElementById('btn-tech-stir').addEventListener('click', () => performTechnique('stirred'));
+      document.getElementById('btn-tech-shake').addEventListener('click', () => performTechnique('shaken'));
+
+      // Garnish Selector
+      document.querySelectorAll('.garnish-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (state.busy) return;
+          state.drink.garnish = btn.getAttribute('data-garnish');
+          audio.playGarnishSnap();
+          updateWorkstationUI();
+        });
+      });
+
+      // Dump & Serve Footer Actions
+      document.getElementById('btn-dump-drink').addEventListener('click', () => {
+        if (state.busy) return;
+        clearCurrentDrink(true);
+      });
+      document.getElementById('btn-serve-drink').addEventListener('click', serveCocktail);
+
+      // Audio Controls
+      document.getElementById('btn-audio-bgm').addEventListener('click', (e) => {
+        const on = audio.toggleBgm();
+        e.currentTarget.textContent = on ? '🎵 Jazz BGM: ON' : '🔇 Jazz BGM: OFF';
+        e.currentTarget.className = on
+          ? 'tactile-btn px-2.5 py-1 rounded-md bg-amber-500/20 border border-amber-400/40 text-amber-200 font-bold'
+          : 'tactile-btn px-2.5 py-1 rounded-md bg-navy-800 border border-slate-700 text-slate-400 font-semibold';
+      });
+
+      document.getElementById('btn-audio-sax').addEventListener('click', (e) => {
+        const on = audio.toggleSax();
+        e.currentTarget.textContent = on ? '🎷 Sax Solo: ON' : '🎷 Sax Solo: OFF';
+        e.currentTarget.className = on
+          ? 'tactile-btn px-2.5 py-1 rounded-md bg-amber-500/20 border border-amber-400/40 text-amber-200 font-bold'
+          : 'tactile-btn px-2.5 py-1 rounded-md bg-navy-800 border border-slate-700 text-slate-300 font-semibold';
+      });
+
+      document.getElementById('btn-audio-rain').addEventListener('click', (e) => {
+        const on = audio.toggleRain();
+        e.currentTarget.textContent = on ? '🌧️ Rain SFX: ON' : '🌧️ Rain SFX: OFF';
+        e.currentTarget.className = on
+          ? 'tactile-btn px-2.5 py-1 rounded-md bg-sky-500/15 border border-sky-400/30 text-sky-200 font-semibold'
+          : 'tactile-btn px-2.5 py-1 rounded-md bg-navy-800 border border-slate-700 text-slate-400 font-semibold';
+      });
+
+      document.getElementById('audio-volume').addEventListener('input', (e) => {
+        audio.setVolume(Number(e.target.value) / 100);
+      });
+
+      // Modal Triggers
+      document.getElementById('btn-open-recipes').addEventListener('click', () => openModal('modal-recipes'));
+      document.getElementById('btn-open-upgrades').addEventListener('click', () => openModal('modal-upgrades'));
+      document.getElementById('btn-open-reset').addEventListener('click', () => openModal('modal-reset'));
+
+      document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
+      });
+
+      // Recipe Search & Filter
+      document.getElementById('recipe-search-input').addEventListener('input', (e) => {
+        state.recipeSearch = e.target.value;
+        renderRecipeBook();
+      });
+
+      document.querySelectorAll('.rfilter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.recipeFilter = btn.getAttribute('data-rfilter');
+          document.querySelectorAll('.rfilter-btn').forEach((b) => {
+            const active = b.getAttribute('data-rfilter') === state.recipeFilter;
+            b.className = active
+              ? 'rfilter-btn px-2.5 py-1.5 rounded-lg font-bold bg-amber-500 text-navy-950'
+              : 'rfilter-btn px-2.5 py-1.5 rounded-lg font-semibold bg-navy-950 text-slate-300 border border-slate-700';
+          });
+          renderRecipeBook();
+        });
+      });
+
+      // Closing Receipt Actions
+      document.getElementById('btn-rcpt-upgrades').addEventListener('click', () => {
+        closeModal('modal-receipt');
+        openModal('modal-upgrades');
+      });
+
+      document.getElementById('btn-rcpt-next-night').addEventListener('click', () => {
+        closeModal('modal-receipt');
+        startShift();
+      });
+
+      // Reset Confirmation
+      document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+        localStorage.removeItem(SAVE_KEY);
+        save = structuredClone(DEFAULT_SAVE);
+        state.shiftOpen = false;
+        state.streak = 0;
+        clearInterval(state.patienceInterval);
+        clearCurrentDrink(false);
+        updateHUD();
+
+        document.getElementById('btn-start-shift-label').textContent = 'Open Lounge & Start Night 1';
+        document.getElementById('patron-active-box').classList.add('hidden');
+        document.getElementById('patron-welcome-box').classList.remove('hidden');
+        document.getElementById('ticket-order-title').textContent = 'Waiting for Lounge to Open...';
+        document.getElementById('ticket-hints').innerHTML =
+          '<span>Click "Open Lounge &amp; Start Night 1" on the left counter to seat your first guest.</span>';
+        closeModal('modal-reset');
+        showToast('Save Cleared', 'Welcome back to Night 1 at Midnight Jazz Lounge.', 'Reset', true);
+      });
+    });
+  </script>
+</body>
+</html>
